@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cotação plano de saúde Amil | CGD Corretora</title>
+<meta name="claude:search" content="Landing page de cotação de plano de saúde Amil no Rio de Janeiro feita pela CGD Corretora, corretora parceira. Formulário curto no topo, selo da promoção de dezembro com 50% nas duas primeiras mensalidades a partir de 2 vidas, hospitais de referência como Pan Americano, Clínicas de Jacarepaguá, Vitória, Samaritano, Pró-Cardíaco e São Vicente de Paulo, tipos de plano, passos e dúvidas. Visual branco com azul elétrico e títulos azul-marinho.">
+<meta name="description" content="Cotação do plano de saúde Amil no Rio de Janeiro pela CGD Corretora, corretora parceira. Em dezembro, 50% de desconto nas duas primeiras mensalidades, a partir de 2 vidas.">
+<link rel="stylesheet" href="../assets/amil.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-hosp" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M2 21h20M12 8v5M9.5 10.5h5M9 21v-4h6v4"/></symbol>
+</svg>
+
+<header class="topo" data-proprio>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="CGD Corretora. Início">
+      <img class="marca" src="../assets/marca.svg" alt="">
+      <img class="txt" src="../assets/logo-texto.png" alt="">
+    </a>
+    <span class="parceira"><i></i>Corretora parceira Amil</span>
+    <a class="btn btn-sm btn-pilula" href="#cotacao" data-ir-form>Cotação</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap hero-grid">
+    <div class="hero-titulo">
+      <span class="selo d-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>Promoção de dezembro</span>
+      <h1 id="titulo"><span class="m">Cote seu plano <em>Amil</em> no Rio</span><span class="d">Plano de saúde <em>Amil</em> no Rio com 50% off nas 2 primeiras mensalidades</span></h1>
+    </div>
+
+    <div class="hero-form" id="cotacao">
+      <div class="cartao">
+        <div class="promo"><span class="pct">50%</span><div><b>Desconto nas 2 primeiras mensalidades</b><small>Contratações em dezembro, a partir de 2 vidas.</small></div></div>
+        <form class="am-form" novalidate>
+          <div class="campo">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
+            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
+          </div>
+          <div class="campo">
+            <label for="f-tel">WhatsApp com DDD</label>
+            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 98765-4321" required aria-describedby="f-tel-e">
+            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (21) 98765-4321.</div>
+          </div>
+          <div class="duas">
+            <div class="campo">
+              <label for="f-vidas">Nº de vidas</label>
+              <select id="f-vidas" name="vidas" required aria-describedby="f-vidas-e">
+                <option value="">Escolha</option>
+                <option>2</option><option>3</option><option>4</option><option>5</option>
+                <option>6 a 10</option><option>11 a 29</option><option>30 ou mais</option>
+              </select>
+              <div class="err" id="f-vidas-e">Escolha quantas pessoas.</div>
+            </div>
+            <div class="campo">
+              <label for="f-cidade">Cidade/Estado</label>
+              <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Rio de Janeiro/RJ" required aria-describedby="f-cidade-e">
+              <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="f-idades">Idade de cada pessoa</label>
+            <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 40 e 38" required aria-describedby="f-idades-e">
+            <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 40 e 38.</div>
+          </div>
+          <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato da CGD Corretora sobre esta cotação, conforme a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a> (LGPD).</span></label>
+          <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+          <button class="btn btn-full btn-pilula" type="submit">Quero minha cotação grátis</button>
+          <p class="nota"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Resposta em poucos minutos • Sem compromisso</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="hero-texto">
+      <p class="sub">Deixe seu nome e WhatsApp. Um consultor da CGD Corretora chama você, entende o que precisa e envia as opções Amil para o seu perfil.</p>
+      <ul class="beneficios">
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span>Hospitais de referência no Rio</li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12V8H4v12h9"/><path d="M4 8l2-4h12l2 4M16 16l2 2 4-4"/></svg></span>50% nas 2 primeiras mensalidades em dezembro</li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></svg></span>Cotação grátis pelo WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-lilas" id="hospitais" aria-labelledby="t-hosp">
+  <div class="wrap centro">
+    <span class="kicker rv">Rede no Rio de Janeiro</span>
+    <h2 id="t-hosp" class="rv">Hospitais de referência</h2>
+    <p class="lead rv">Alguns dos principais hospitais que podem fazer parte da rede do seu plano Amil.</p>
+    <ul class="hosp">
+      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span>Hospital Pan Americano</li>
+      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span>Hospital de Clínicas de Jacarepaguá</li>
+      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span>Hospital Vitória</li>
+      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span>Hospital Samaritano</li>
+      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span>Hospital Pró-Cardíaco</li>
+      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span>Hospital São Vicente de Paulo</li>
+    </ul>
+    <p class="hosp-obs">A rede credenciada varia conforme o plano escolhido. O consultor confirma quais hospitais estão no seu plano.</p>
+  </div>
+</section>
+
+<section class="sec" id="beneficios" aria-labelledby="t-ben">
+  <div class="wrap centro">
+    <span class="kicker rv">Benefícios</span>
+    <h2 id="t-ben" class="rv">Por que escolher um plano Amil</h2>
+    <div class="grade">
+      <article class="bene rv" style="text-align:left"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hosp"/></svg></span><h3>Rede ampla</h3><p>Hospitais, clínicas e laboratórios de referência, conforme o plano.</p></article>
+      <article class="bene rv" style="text-align:left"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.3.6 3.5 2.7 3.5 6"/></svg></span><h3>Para cada perfil</h3><p>Opções para família, empresa, MEI e por adesão.</p></article>
+      <article class="bene rv" style="text-align:left"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h3>Atendimento digital</h3><p>Serviços do plano no aplicativo da operadora.</p></article>
+      <article class="bene rv" style="text-align:left"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Cobertura ANS</h3><p>Coberturas e carências seguem as regras da ANS.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cinza" id="planos" aria-labelledby="t-planos">
+  <div class="wrap centro">
+    <span class="kicker rv">Tipos de plano</span>
+    <h2 id="t-planos" class="rv">Escolha o plano para o seu momento</h2>
+    <div class="planos">
+      <article class="plano rv">
+        <h3>Individual / Familiar</h3>
+        <p>Para você e sua família no mesmo contrato.</p>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Valor calculado pela idade de cada pessoa</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Ajuda com a documentação</li></ul>
+        <a class="btn btn-full" href="#cotacao" data-ir-form>Cotar agora</a>
+      </article>
+      <article class="plano rv">
+        <span class="tag">50% em dezembro</span>
+        <h3>Empresarial / MEI</h3>
+        <p>Para empresas e MEI que querem oferecer plano a sócios e funcionários.</p>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>A partir de 2 vidas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Acompanhamento até a ativação</li></ul>
+        <a class="btn btn-full" href="#cotacao" data-ir-form>Cotar agora</a>
+      </article>
+      <article class="plano rv">
+        <h3>Adesão</h3>
+        <p>Para quem tem vínculo com uma entidade de classe ou associação profissional.</p>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Verificamos sua elegibilidade</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Comparação das opções disponíveis</li></ul>
+        <a class="btn btn-full" href="#cotacao" data-ir-form>Cotar agora</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="como-funciona" aria-labelledby="t-passos">
+  <div class="wrap centro">
+    <span class="kicker rv">Como funciona</span>
+    <h2 id="t-passos" class="rv">Sua cotação em 3 passos</h2>
+    <ol class="passos">
+      <li class="passo rv"><span class="n">1</span><h3>Você preenche</h3><p>Nome, WhatsApp, cidade, quantas pessoas e as idades. Leva menos de 1 minuto.</p></li>
+      <li class="passo rv"><span class="n">2</span><h3>A gente chama no WhatsApp</h3><p>O consultor entende o que você precisa e envia as opções Amil.</p></li>
+      <li class="passo rv"><span class="n">3</span><h3>Você contrata</h3><p>Ajudamos com a documentação e acompanhamos até o plano ficar ativo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Depoimentos: entram aqui quando houver depoimentos reais de clientes da CGD Corretora, com autorização. -->
+
+<section class="sec sec-cinza" id="duvidas" aria-labelledby="t-duv">
+  <div class="wrap centro">
+    <span class="kicker rv">Dúvidas frequentes</span>
+    <h2 id="t-duv" class="rv">Perguntas sobre a cotação</h2>
+    <div class="acordeao rv">
+      <details><summary>Como funciona a promoção de dezembro?</summary><p>Para contratações feitas em dezembro, a partir de 2 vidas, há 50% de desconto nas 2 primeiras mensalidades. A condição está sujeita às regras e à aprovação da operadora. O consultor confirma se o seu caso se encaixa.</p></details>
+      <details><summary>A cotação é feita pela Amil?</summary><p>Não. A cotação é feita pela CGD Corretora, corretora parceira, que intermedeia a contratação. O contrato é assinado diretamente com a operadora.</p></details>
+      <details><summary>A cotação tem custo?</summary><p>Não. A cotação é gratuita e sem compromisso.</p></details>
+      <details><summary>Esses hospitais estão em todos os planos?</summary><p>Não necessariamente. A rede credenciada muda conforme o plano. O consultor mostra quais hospitais estão em cada opção.</p></details>
+      <details><summary>Vou ter carência?</summary><p>As carências seguem as regras da ANS e da operadora. Em alguns casos dá para reduzi-las, por exemplo com portabilidade de um plano anterior.</p></details>
+      <details><summary>Por que vocês pedem as idades?</summary><p>O valor do plano muda conforme a faixa etária de cada pessoa. Os outros detalhes o consultor pergunta direto no WhatsApp.</p></details>
+      <details><summary>O que vocês fazem com meus dados?</summary><p>Usamos só para entrar em contato sobre esta cotação. Veja a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" aria-labelledby="t-final">
+  <div class="wrap rv">
+    <h2 id="t-final">Garanta os 50% de dezembro</h2>
+    <p class="lead">Leva menos de 1 minuto. Um consultor da CGD chama você no WhatsApp com as opções Amil para o seu perfil.</p>
+    <div class="acoes">
+      <a class="btn btn-claro btn-pilula" href="#cotacao" data-ir-form>Quero minha cotação grátis</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" data-proprio>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html" aria-label="CGD Corretora. Início"><img class="marca" src="../assets/marca.svg" alt=""><img class="txt" src="../assets/logo-texto.png" alt=""></a>
+        <p>Corretora de seguros e planos de saúde desde <span data-s="desde">1997</span>.</p>
+      </div>
+      <details class="dados dobra"><summary><h4>Dados da corretora</h4></summary>
+        <div data-s="razaoSocial"></div>
+        <div>CNPJ <span data-s="cnpj"></span></div>
+        <div>Registro SUSEP <span data-s="susep"></span></div>
+        <div data-s="endereco"></div>
+      </details>
+      <details class="dobra"><summary><h4>Atendimento</h4></summary>
+        <a data-wa href="#">WhatsApp</a>
+        <a id="rod-tel" href="#"><span data-s="telefone"></span></a>
+        <a id="rod-mail" href="#"><span data-s="email"></span></a>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+      </details>
+    </div>
+    <div class="legal"><strong>Corretora autorizada a comercializar planos Amil.</strong> Este site é da CGD Corretora e não é o site oficial da Amil. A marca Amil pertence à operadora. Promoção de 50% nas 2 primeiras mensalidades válida para contratações em dezembro de 2026, a partir de 2 vidas, sujeita às regras e à aprovação da operadora. Rede, coberturas e carências variam conforme o plano e seguem as regras da operadora e da ANS. © <span id="ano"></span> CGD Corretora.</div>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <a class="btn btn-pilula" href="#cotacao" data-ir-form tabindex="-1">Fazer cotação</a>
+</div>
+<a class="wa-flut" data-wa href="#" aria-label="Fale no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/am-cotacao.js"></script>
+</body>
+</html>

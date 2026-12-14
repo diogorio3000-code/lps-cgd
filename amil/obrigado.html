@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recebemos seu pedido | CGD Corretora</title>
+<meta name="claude:search" content="Página de confirmação depois do pedido de cotação do plano Amil na CGD Corretora. Mostra um resumo do pedido e um botão para continuar a conversa no WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/amil.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="topo" data-proprio>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="CGD Corretora. Início">
+      <img class="marca" src="../assets/marca.svg" alt="">
+      <img class="txt" src="../assets/logo-texto.png" alt="">
+    </a>
+  </div>
+</header>
+<main class="obrigado">
+  <div class="wrap"><div class="cartao">
+    <div class="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg></div>
+    <h1>Recebemos seu pedido</h1>
+    <p>Obrigado<span id="nm"></span>. Um consultor da CGD Corretora vai chamar você no WhatsApp informado, em horário comercial. Se quiser adiantar, comece a conversa agora.</p>
+    <div class="resumo" id="resumo" hidden>
+      <div><span>Plano</span><b>Amil</b></div>
+      <div><span>Promoção</span><b>50% nas 2 primeiras mensalidades</b></div>
+      <div><span>Vidas</span><b id="cVidas">—</b></div>
+      <div><span>Idades</span><b id="cIdades">—</b></div>
+      <div><span>Cidade</span><b id="cCidade">—</b></div>
+    </div>
+    <a class="btn btn-full" id="wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+    <p style="margin:18px 0 0"><a href="index.html">Voltar para a página inicial</a></p>
+  </div></div>
+</main>
+<footer class="rodape" data-proprio>
+  <div class="wrap">
+    <div class="legal"><strong>Corretora autorizada a comercializar planos Amil. Este site é da CGD Corretora e não é o site oficial da Amil.</strong><br><span data-s="razaoSocial"></span> · CNPJ <span data-s="cnpj"></span> · Registro SUSEP <span data-s="susep"></span> · <span data-s="endereco"></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var d = {}; try { d = JSON.parse(sessionStorage.getItem('lead') || '{}'); } catch (_) {}
+  var $ = function (id) { return document.getElementById(id); };
+  if (d.nome) {
+    $('nm').textContent = ', ' + d.nome.split(' ')[0];
+    $('cVidas').textContent = d.vidas || '—';
+    $('cIdades').textContent = d.idades || '—';
+    $('cCidade').textContent = d.cidade || '—';
+    $('resumo').hidden = false;
+  }
+  var msg = 'Olá! Pedi uma cotação do plano Amil pelo site.';
+  if (d.nome) msg += '\nNome: ' + d.nome + '\nVidas: ' + (d.vidas || '') + (d.idades ? '\nIdades: ' + d.idades : '') + '\nCidade: ' + d.cidade;
+  $('wa').href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(msg);
+})();
+</script>
+</body>
+</html>

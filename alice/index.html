@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cotação plano de saúde Alice | CGD Corretora</title>
+<meta name="claude:search" content="Landing page de cotação do plano de saúde Alice feita pela CGD Corretora, corretora parceira. O formulário de nome, WhatsApp, e-mail, tipo de contratação, número de vidas, faixas etárias e cidade aparece sobre uma foto arredondada logo no topo. Visual ameixa e magenta, títulos leves, cards de benefícios com foto, passos, dúvidas e rodapé com dados da corretora.">
+<meta name="description" content="Cotação do plano de saúde Alice para microempresárias pela CGD Corretora, corretora parceira. A partir de 1 vida, no CNPJ ou MEI, com atendimento pelo WhatsApp.">
+<link rel="preload" as="image" href="../assets/al/hero.webp" type="image/webp">
+<link rel="stylesheet" href="../assets/alice.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="hero" aria-labelledby="titulo">
+  <div class="foto"><img src="../assets/al/hero.webp" width="1400" height="934" alt="" fetchpriority="high"></div>
+
+  <div class="topo" data-proprio>
+    <a class="logo" href="index.html" aria-label="CGD Corretora. Início">
+      <img class="marca" src="../assets/marca.svg" alt="">
+      <img class="txt" src="../assets/logo-texto.png" alt="">
+    </a>
+    <nav class="menu" aria-label="Seções da página">
+      <a href="#beneficios">Benefícios</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn" href="#cotacao" data-ir-form>Fazer cotação</a>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-titulo">
+      <span class="selo-mini"><i></i>Para microempresárias · a partir de 1 vida</span>
+      <h1 id="titulo"><span class="m">Plano <em>Alice</em> para o seu negócio</span><span class="d">O plano de saúde <em>mais moderno</em> para a sua empresa, a partir de 1 vida</span></h1>
+    </div>
+
+    <div class="hero-form" id="cotacao">
+      <div class="cartao">
+        <h2>Peça sua cotação</h2>
+        <p class="dica">Grátis e sem compromisso.</p>
+        <form class="al-form" novalidate>
+          <div class="campo">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
+            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
+          </div>
+          <div class="campo">
+            <label for="f-tel">WhatsApp com DDD</label>
+            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required aria-describedby="f-tel-e">
+            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (11) 98765-4321.</div>
+          </div>
+          <div class="campo">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" required aria-describedby="f-email-e">
+            <div class="err" id="f-email-e">Digite um e-mail válido, por exemplo voce@email.com.</div>
+          </div>
+          <div class="campo">
+            <fieldset aria-describedby="f-tipo-e">
+              <legend>Para quem é o plano?</legend>
+              <div class="seg">
+                <label><input type="radio" name="tipo" value="Empresa ou MEI" checked><span>Empresa ou MEI</span></label>
+                <label><input type="radio" name="tipo" value="Pessoa física"><span>Pessoa física</span></label>
+              </div>
+            </fieldset>
+            <div class="err" id="f-tipo-e">Escolha uma das opções.</div>
+          </div>
+          <div class="duas">
+            <div class="campo">
+              <label for="f-vidas">Nº de vidas</label>
+              <select id="f-vidas" name="vidas" required aria-describedby="f-vidas-e">
+                <option value="">Escolha</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                <option>6 a 10</option><option>11 a 29</option><option>30 ou mais</option>
+              </select>
+              <div class="err" id="f-vidas-e">Escolha quantas pessoas.</div>
+            </div>
+            <div class="campo">
+              <label for="f-cidade">Cidade</label>
+              <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="São Paulo" required aria-describedby="f-cidade-e">
+              <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="f-idades">Idade de cada pessoa</label>
+            <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 34, 32 e 5" required aria-describedby="f-idades-e">
+            <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 34, 32 e 5.</div>
+          </div>
+          <button class="btn btn-full" type="submit">Quero minha cotação</button>
+          <div class="form-pe">
+            <p class="rapido"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-tempo>Atendimento rápido pelo WhatsApp</span></p>
+            <p class="lgpd">Ao enviar, você concorda em receber contato da CGD Corretora sobre esta cotação, conforme a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a> (LGPD).</p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="hero-texto">
+      <p class="sub">Você cuida do seu negócio, a gente cuida da cotação. Plano Alice no seu CNPJ ou MEI, a partir de 1 vida, com tudo resolvido pelo WhatsApp.</p>
+      <ul class="beneficios">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>A partir de 1 vida, no CNPJ ou MEI</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Praticidade: tudo pelo app e pelo WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Hospitais de referência e cotação grátis</li>
+      </ul>
+      <div class="acoes">
+        <a class="vidro" href="#como-funciona">Como funciona <span class="seta" aria-hidden="true">→</span></a>
+        <a class="vidro" data-wa href="#">Falar no WhatsApp <span class="seta" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="confianca" aria-label="Sobre a CGD Corretora">
+  <div class="wrap">
+    <span class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Corretora parceira Alice</span>
+    <!-- Números reais entram aqui quando a CGD tiver os dados, por exemplo:
+    <span class="item"><b>+000</b> clientes atendidos</span>
+    <span class="item"><b>4,9</b> no Google (000 avaliações)</span> -->
+    <span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>No mercado desde <b data-s="desde">1997</b></span>
+    <span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/></svg>Registro SUSEP <b data-s="susep"></b></span>
+    <span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cotação sem custo</span>
+  </div>
+</section>
+
+<section class="sec beneficios-sec" id="beneficios" aria-labelledby="t-ben">
+  <div class="wrap">
+    <div class="topo-sec rv">
+      <span class="kicker">Benefícios do plano Alice</span>
+      <h2 id="t-ben">Um plano moderno, feito para a <em>sua rotina</em></h2>
+      <p class="lead">Menos burocracia e mais tempo para o seu negócio. Na cotação, o consultor mostra o que cada opção inclui para o seu perfil e a sua região.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="img"><img src="../assets/al/rede.webp" width="900" height="600" alt="Corredor de hospital" loading="lazy" decoding="async"></div>
+        <h3>Rede de hospitais de referência</h3>
+        <p>Hospitais, laboratórios e clínicas de qualidade. Confirmamos a rede disponível perto de você.</p>
+      </article>
+      <article class="card rv">
+        <div class="img"><img src="../assets/al/medico.webp" width="900" height="587" alt="Médica conversando com paciente no consultório" loading="lazy" decoding="async"></div>
+        <h3>Médicos escolhidos por você</h3>
+        <p>Um time de saúde que conhece seu histórico e acompanha seu cuidado ao longo do tempo.</p>
+      </article>
+      <article class="card rv">
+        <div class="img"><img src="../assets/al/digital.webp" width="900" height="600" alt="Médico usando o celular" loading="lazy" decoding="async"></div>
+        <h3>Atendimento digital</h3>
+        <p>Fale com o time de saúde pelo app, marque consultas e resolva muita coisa sem sair de casa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec passos-sec" id="como-funciona" aria-labelledby="t-passos">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">Como funciona</span>
+      <h2 id="t-passos">Sua cotação em <em>3 passos</em></h2>
+    </div>
+    <ol class="passos">
+      <li class="passo rv"><span class="n">1</span><h3>Você preenche</h3><p>Conta se é para você ou para o seu time e onde vocês estão. Leva menos de 1 minuto.</p></li>
+      <li class="passo rv"><span class="n">2</span><h3>Recebe a cotação no WhatsApp</h3><p>Um consultor da CGD envia as opções Alice para o seu perfil e tira suas dúvidas.</p></li>
+      <li class="passo rv"><span class="n">3</span><h3>Contrata com tranquilidade</h3><p>Ajudamos com a documentação e acompanhamos até o plano ficar ativo.</p></li>
+    </ol>
+    <div class="acao rv"><a class="btn" href="#cotacao" data-ir-form>Quero minha cotação</a></div>
+  </div>
+</section>
+
+<!-- Depoimentos: entram aqui quando houver depoimentos reais de clientes da CGD Corretora, com autorização.
+<section class="sec depoimentos" aria-labelledby="t-dep">
+  <div class="wrap">
+    <span class="kicker">Quem já cotou com a CGD</span>
+    <h2 id="t-dep">O que dizem nossos clientes</h2>
+    <blockquote class="card"><p>"Texto real do cliente."</p><footer>Nome, cidade</footer></blockquote>
+  </div>
+</section> -->
+
+<section class="sec duvidas" id="duvidas" aria-labelledby="t-duv">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">Dúvidas frequentes</span>
+      <h2 id="t-duv">Perguntas que a gente <em>sempre</em> ouve</h2>
+      <p class="lead">Não achou sua resposta? O consultor tira qualquer dúvida durante a cotação.</p>
+    </div>
+    <div class="acordeao rv">
+      <details><summary>A cotação é feita pela Alice?</summary><p>Não. A cotação é feita pela CGD Corretora, corretora parceira da Alice, que intermedeia a contratação. O contrato é assinado diretamente com a operadora.</p></details>
+      <details><summary>A cotação tem custo?</summary><p>Não. A cotação é gratuita e sem compromisso. A corretora é remunerada pela operadora apenas se você decidir contratar.</p></details>
+      <details><summary>Quem pode contratar?</summary><p>Depende das regras da operadora para cada modalidade, como empresa, MEI ou pessoa física, e da sua região. O consultor confirma o que está disponível para você.</p></details>
+      <details><summary>Vou ter carência?</summary><p>As carências seguem as regras da ANS e da operadora. Em alguns casos dá para reduzi-las, por exemplo com portabilidade de um plano anterior. O consultor avalia o seu caso.</p></details>
+      <details><summary>Por que vocês pedem o número de vidas e as idades?</summary><p>O valor do plano muda conforme a quantidade de pessoas e a faixa etária de cada uma. Por isso pedimos a idade de cada pessoa no formulário.</p></details>
+      <details><summary>Quais documentos preciso para contratar?</summary><p>Em geral, documento com foto, CPF e comprovante de residência de cada pessoa. Para empresa ou MEI, também os documentos do CNPJ. O consultor confirma a lista antes de você enviar.</p></details>
+      <details><summary>O que vocês fazem com meus dados?</summary><p>Usamos só para entrar em contato sobre esta cotação. Veja a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final escuro" aria-labelledby="t-final">
+  <div class="wrap rv">
+    <h2 id="t-final">Pronto para cotar seu plano Alice?</h2>
+    <p>A partir de 1 vida, no seu CNPJ ou MEI. Um consultor da CGD chama você no WhatsApp com as opções para o seu negócio.</p>
+    <div class="acoes">
+      <a class="btn" href="#cotacao" data-ir-form>Quero minha cotação</a>
+      <a class="vidro" data-wa href="#">Falar no WhatsApp <span class="seta" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" data-proprio>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html" aria-label="CGD Corretora. Início"><img class="marca" src="../assets/marca.svg" alt=""><img class="txt" src="../assets/logo-texto.png" alt=""></a>
+        <p>Corretora de seguros e planos de saúde, parceira da Alice.</p>
+      </div>
+      <details class="dados dobra"><summary><h4>Dados da empresa</h4></summary>
+        <div data-s="razaoSocial"></div>
+        <div>CNPJ <span data-s="cnpj"></span></div>
+        <div>Registro SUSEP <span data-s="susep"></span></div>
+        <div data-s="endereco"></div>
+      </details>
+      <details class="dobra"><summary><h4>Atendimento</h4></summary>
+        <a data-wa href="#">WhatsApp</a>
+        <a id="rod-mail" href="#"><span data-s="email"></span></a>
+        <span data-s="horario"></span>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+      </details>
+    </div>
+    <div class="legal"><strong>Este site é da CGD Corretora, corretora parceira da Alice, e não é o site oficial da Alice. Valores e condições sujeitos à análise da operadora.</strong> A marca Alice pertence à operadora. Coberturas, carências e rede credenciada variam conforme o plano, a idade e a região, e seguem as regras da operadora e da ANS. © <span id="ano"></span> CGD Corretora.</div>
+  </div>
+</footer>
+
+<a class="btn flutua" href="#cotacao" data-ir-form tabindex="-1" aria-hidden="true">Cotar agora</a>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/al-cotacao.js"></script>
+</body>
+</html>

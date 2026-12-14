@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cotação MedSênior | CGD Corretora</title>
+<meta name="claude:search" content="Landing page de cotação de plano de saúde MedSênior feita pela CGD Corretora, corretora parceira. O visitante preenche um formulário curto com nome, WhatsApp, cidade e idades e recebe a cotação. Visual em verdes, com foto de casal sorrindo, faixa de benefícios, passos da cotação, dúvidas frequentes e botão de WhatsApp.">
+<meta name="description" content="Cotação de plano MedSênior pela CGD Corretora, corretora parceira. Sem custo, em um formulário curto.">
+<link rel="stylesheet" href="../assets/medsenior.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="folha" viewBox="0 0 100 100"><path fill="currentColor" d="M8 92C6 52 30 14 92 6c4 46-20 84-84 86z"/><path d="M12 88C34 64 56 40 84 14" stroke="#004522" stroke-opacity=".35" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</svg>
+
+<header class="topo" data-proprio>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="CGD Corretora. Início">
+      <img class="marca" src="../assets/marca.svg" alt="">
+      <span class="txt"><img src="../assets/logo-texto.png" alt=""></span>
+    </a>
+    <nav class="menu" aria-label="Seções da página">
+      <a href="#beneficios">Benefícios</a><a href="#como-funciona">Como funciona</a><a href="#quem-somos">Quem somos</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="acoes">
+      <a class="btn btn-sec" data-wa href="#" aria-label="Fale no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="wa-txt">Fale no WhatsApp</span></a>
+      <a class="btn btn-pri so-desk" href="#cotacao" data-ir-form>Fazer cotação</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap hero-grid">
+    <div class="hero-titulo">
+      <h1 id="titulo"><span class="m">Cote seu plano MedSênior em 1 minuto</span><span class="d">Plano de saúde MedSênior para quem quer Bem Envelhecer</span></h1>
+      <p class="sub">Informe as idades e a cidade. Um consultor da CGD Corretora levanta os planos MedSênior disponíveis para você e explica tudo pelo WhatsApp.</p>
+      <div class="selos" aria-label="Destaques">
+        <span><svg aria-hidden="true"><use href="#i-ok"/></svg>Cotação sem custo</span>
+        <span><svg aria-hidden="true"><use href="#i-ok"/></svg>Para 49 anos ou mais</span>
+        <span><svg aria-hidden="true"><use href="#i-ok"/></svg>Rio de Janeiro e São Paulo</span>
+      </div>
+    </div>
+
+    <div class="hero-form" id="cotacao">
+      <div class="cartao">
+        <h2>Peça sua cotação</h2>
+        <p class="dica">Leva menos de 1 minuto. Sem compromisso.</p>
+        <form class="ms-form" novalidate>
+          <div class="campo">
+            <label for="f1-nome">Seu nome</label>
+            <input id="f1-nome" name="nome" autocomplete="name" required aria-describedby="f1-nome-e">
+            <div class="err" id="f1-nome-e">Escreva seu nome para continuar.</div>
+          </div>
+          <div class="campo">
+            <label for="f1-tel">WhatsApp com DDD</label>
+            <input id="f1-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 98765-4321" required aria-describedby="f1-tel-e">
+            <div class="err" id="f1-tel-e">Digite o número com DDD, por exemplo (21) 98765-4321.</div>
+          </div>
+          <div class="campo">
+            <label for="f1-cidade">Cidade</label>
+            <input id="f1-cidade" name="cidade" autocomplete="address-level2" placeholder="Rio de Janeiro" required aria-describedby="f1-cidade-e">
+            <div class="err" id="f1-cidade-e">Escreva sua cidade.</div>
+          </div>
+          <div class="campo">
+            <label for="f1-idades">Idade de cada pessoa do plano</label>
+            <input id="f1-idades" name="idades" inputmode="numeric" placeholder="Ex.: 62 e 59" required aria-describedby="f1-idades-e">
+            <div class="err" id="f1-idades-e">Escreva a idade de cada pessoa, por exemplo 62 e 59.</div>
+          </div>
+          <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato por WhatsApp ou telefone e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+          <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+          <button class="btn btn-pri btn-full" type="submit">Quero minha cotação grátis</button>
+          <p class="seguro"><svg aria-hidden="true"><use href="#i-cadeado"/></svg>Usamos seus dados só para esta cotação.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="hero-midia">
+      <p class="sub-m">Um consultor da CGD Corretora levanta os planos MedSênior disponíveis para você e explica tudo pelo WhatsApp.</p>
+      <div class="selos" aria-hidden="true">
+        <span><svg><use href="#i-ok"/></svg>Cotação sem custo</span>
+        <span><svg><use href="#i-ok"/></svg>Para 49 anos ou mais</span>
+        <span><svg><use href="#i-ok"/></svg>Rio de Janeiro e São Paulo</span>
+      </div>
+      <div class="foto">
+        <svg class="folha f1" aria-hidden="true"><use href="#folha"/></svg>
+        <img src="../assets/ms/hero.jpg" width="1100" height="732" alt="Casal de idosos sorrindo juntos à beira-mar">
+        <svg class="folha f3" aria-hidden="true"><use href="#folha"/></svg>
+        <svg class="folha f2" aria-hidden="true"><use href="#folha"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="beneficios" aria-labelledby="t-benef">
+  <div class="wrap">
+    <h2 id="t-benef" class="rv">O que o plano MedSênior oferece</h2>
+    <ul class="atalhos">
+      <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34V12l14-6 14 6v22"/><path d="M3 34h34"/><path d="M20 13v8M16 17h8"/><path d="M15 34v-7h10v7"/></svg><b>Rede própria</b><span>Hospitais e unidades da própria operadora.</span></li>
+      <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34S6 26 6 15.5A7.5 7.5 0 0 1 20 11a7.5 7.5 0 0 1 14 4.5C34 26 20 34 20 34z"/><path d="M14 20h4l2-4 3 8 2-4h3"/></svg><b>Programa Bem Envelhecer</b><span>Foco em prevenção e qualidade de vida.</span></li>
+      <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 14c-5 0-8 3-8 6s3 6 8 6c6 0 8-12 14-12 5 0 8 3 8 6s-3 6-8 6c-6 0-8-12-14-12z"/></svg><b>Sem limite de idade</b><span>Aceitação a partir de 49 anos, sem idade máxima.</span></li>
+      <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h20v13H14l-6 5v-5H6z"/><path d="M26 15h8v13h-2v5l-6-5h-8v-5"/></svg><b>Atendimento humanizado</b><span>Médicos que acompanham você de perto.</span></li>
+      <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 5h8M17 5v11L8 31a3 3 0 0 0 2.6 4.5h18.8A3 3 0 0 0 32 31l-9-15V5"/><path d="M12 25h16"/></svg><b>Laboratório próprio</b><span>Exames feitos dentro da rede MedSênior.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="escuro" id="por-que" aria-labelledby="t-porque">
+  <div class="wrap">
+    <h2 id="t-porque" class="rv">Por que escolher a MedSênior?</h2>
+    <p class="intro rv">Um plano pensado para quem tem 49 anos ou mais, com cuidado contínuo em vez de consultas soltas.</p>
+    <div class="cards">
+      <article class="card rv"><img src="../assets/ms/consulta.jpg" alt="" loading="lazy"><div><h3>Medicina preventiva</h3><p>Acompanhamento regular para cuidar da saúde antes que vire problema.</p></div></article>
+      <article class="card rv"><img src="../assets/ms/atividade.jpg" alt="" loading="lazy"><div><h3>Vida ativa</h3><p>Atividades e orientação para manter o corpo e a mente em movimento.</p></div></article>
+      <article class="card rv"><img src="../assets/ms/laboratorio.jpg" alt="" loading="lazy"><div><h3>Tudo em um só lugar</h3><p>Consulta, pedido de exame e retorno seguem com a mesma equipe, sem você ter que organizar tudo sozinho.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="passos-sec pontos" id="como-funciona" aria-labelledby="t-passos">
+  <div class="wrap">
+    <h2 id="t-passos" class="rv">Do formulário ao plano em três passos</h2>
+    <p class="intro rv">Você não paga pela cotação. A corretora é remunerada pela operadora só se você decidir contratar.</p>
+    <ol class="passos">
+      <li class="rv"><span class="n" aria-hidden="true">1</span><h3>Você envia o formulário</h3><p>Idades e cidade. É tudo o que precisamos para começar.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">2</span><h3>Levantamos os planos</h3><p>Buscamos as opções MedSênior disponíveis para o seu perfil, com valores, rede e carências.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">3</span><h3>Você escolhe com calma</h3><p>O consultor explica as diferenças e ajuda na contratação, se você quiser seguir.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Depoimentos: entram aqui quando houver depoimentos reais de clientes da CGD Corretora, com autorização. -->
+
+<section class="quem" id="quem-somos" aria-labelledby="t-quem">
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="t-quem">Quem somos</h2>
+      <p>A <strong>CGD Corretora</strong> é uma corretora de seguros e planos de saúde. Ajudamos pessoas e famílias a entender as opções de cada operadora antes de contratar: rede de hospitais, coberturas, carências e reajustes.</p>
+      <p>Não somos a MedSênior nem qualquer outra operadora. Intermediamos a contratação, e o contrato é assinado diretamente com a operadora escolhida. A cotação e o atendimento não têm custo para você.</p>
+    </div>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duv">
+  <div class="wrap">
+    <div class="lado rv">
+      <h2 id="t-duv">Dúvidas frequentes</h2>
+      <p>Não achou sua resposta? O consultor tira qualquer dúvida durante a cotação.</p>
+      <a class="btn btn-pri" href="#cotacao" data-ir-form>Montar minha cotação</a>
+    </div>
+    <div class="acordeao rv">
+      <details><summary>Vou ter carência?</summary><p>As carências seguem as regras da ANS e da operadora. Em alguns casos dá para reduzi-las, por exemplo com portabilidade de um plano anterior. O consultor avalia o seu caso.</p></details>
+      <details><summary>O plano tem coparticipação?</summary><p>Depende do plano escolhido. Com coparticipação, você paga uma parte de algumas consultas e exames e a mensalidade costuma ser menor. Na cotação mostramos as opções com e sem coparticipação disponíveis para você.</p></details>
+      <details><summary>Quais documentos preciso para contratar?</summary><p>Em geral, documento com foto, CPF e comprovante de residência de cada pessoa do plano. Se for fazer portabilidade, também a carta de permanência do plano atual. O consultor confirma a lista antes de você enviar.</p></details>
+      <details><summary>A cobertura vale para a minha região?</summary><p>Atendemos cotações para o Rio de Janeiro e São Paulo. A rede de hospitais e unidades muda conforme a região e o plano. Informe sua cidade no formulário e mostramos a rede disponível perto de você.</p></details>
+      <details><summary>Para quem é o plano MedSênior?</summary><p>A MedSênior é uma operadora voltada ao público a partir de 49 anos, com foco em medicina preventiva. As regras de aceitação são da própria operadora.</p></details>
+      <details><summary>Por que vocês pedem as idades?</summary><p>O preço do plano muda conforme a faixa etária de cada pessoa e a cidade.</p></details>
+      <details><summary>O que vocês fazem com meus dados?</summary><p>Usamos só para entrar em contato sobre esta cotação. Veja a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="cotacao-final" aria-labelledby="t-final">
+  <svg class="folha" aria-hidden="true"><use href="#folha"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="t-final">Pronto para cuidar da sua saúde com calma?</h2>
+      <p>Preencha o formulário e um consultor da CGD Corretora chama você no WhatsApp com as opções MedSênior para o seu perfil.</p>
+      <a class="btn btn-limao" data-wa href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prefiro falar no WhatsApp</a>
+    </div>
+    <div class="cartao">
+      <h2>Peça sua cotação</h2>
+      <p class="dica">Sem custo e sem compromisso.</p>
+      <form class="ms-form" novalidate>
+        <div class="campo">
+          <label for="f2-nome">Seu nome</label>
+          <input id="f2-nome" name="nome" autocomplete="name" required aria-describedby="f2-nome-e">
+          <div class="err" id="f2-nome-e">Escreva seu nome para continuar.</div>
+        </div>
+        <div class="campo">
+          <label for="f2-tel">WhatsApp com DDD</label>
+          <input id="f2-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 98765-4321" required aria-describedby="f2-tel-e">
+          <div class="err" id="f2-tel-e">Digite o número com DDD, por exemplo (21) 98765-4321.</div>
+        </div>
+        <div class="campo">
+          <label for="f2-cidade">Cidade</label>
+          <input id="f2-cidade" name="cidade" autocomplete="address-level2" placeholder="Rio de Janeiro" required aria-describedby="f2-cidade-e">
+          <div class="err" id="f2-cidade-e">Escreva sua cidade.</div>
+        </div>
+        <div class="campo">
+          <label for="f2-idades">Idade de cada pessoa do plano</label>
+          <input id="f2-idades" name="idades" inputmode="numeric" placeholder="Ex.: 62 e 59" required aria-describedby="f2-idades-e">
+          <div class="err" id="f2-idades-e">Escreva a idade de cada pessoa, por exemplo 62 e 59.</div>
+        </div>
+        <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato por WhatsApp ou telefone e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+        <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+        <button class="btn btn-limao btn-full" type="submit">Quero minha cotação grátis</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" data-proprio>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>CGD Corretora</h4><p>Corretora de seguros e planos de saúde.</p></div>
+      <details class="dados dobra"><summary><h4>Dados da empresa</h4></summary>
+        <div data-s="razaoSocial"></div>
+        <div>CNPJ <span data-s="cnpj"></span></div>
+        <div>Registro SUSEP <span data-s="susep"></span></div>
+        <div data-s="endereco"></div>
+      </details>
+      <details class="dobra"><summary><h4>Atendimento</h4></summary>
+        <a id="rod-tel" href="#"><span data-s="telefone"></span></a>
+        <a id="rod-mail" href="#"><span data-s="email"></span></a>
+        <span data-s="horario"></span>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+      </details>
+    </div>
+    <div class="legal"><strong>A CGD Corretora é uma corretora parceira e não representa oficialmente a MedSênior. Valores e condições sujeitos à análise da operadora.</strong> Marcas de operadoras pertencem aos seus titulares. Coberturas, carências e rede credenciada variam conforme o plano, a idade e a região, e seguem as regras da operadora e da ANS. © <span id="ano"></span> CGD Corretora.</div>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <a class="btn btn-pri" href="#cotacao" data-ir-form tabindex="-1">Fazer cotação</a>
+</div>
+<a class="wa-flut" data-wa href="#" aria-label="Fale no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/ms-cotacao.js"></script>
+</body>
+</html>

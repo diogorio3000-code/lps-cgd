@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cotação Leve Saúde | CGD Corretora</title>
+<meta name="claude:search" content="Landing page de cotação de plano de saúde Leve Saúde feita pela CGD Corretora, no Rio de Janeiro. O formulário curto de nome, WhatsApp, idades e cidade aparece logo no topo. Visual claro em off-white com botões laranja em pílula, seções roxo-ameixa com topo em arco, cards de planos, dúvidas frequentes e botão de WhatsApp.">
+<meta name="description" content="Cotação de plano Leve Saúde pela CGD Corretora. Sem custo, em um formulário curto, com resposta pelo WhatsApp.">
+<link rel="stylesheet" href="../assets/leve.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topo" data-proprio>
+  <div class="in">
+    <a class="logo" href="index.html" aria-label="CGD Corretora. Início">
+      <img class="marca" src="../assets/marca.svg" alt="">
+      <img class="txt" src="../assets/logo-texto.png" alt="">
+    </a>
+    <nav class="menu" aria-label="Seções da página">
+      <a href="#planos">Planos</a><a href="#por-que">Por que a CGD</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn" data-wa href="#" aria-label="Fale no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="wa-txt">Fale no WhatsApp</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap hero-grid">
+    <div class="hero-titulo">
+      <h1 id="titulo"><span class="m">Cote seu plano <em>Leve Saúde</em></span><span class="d">Plano de saúde Leve: <em>acessível e inovador</em></span></h1>
+    </div>
+
+    <div class="hero-form" id="cotacao">
+      <div class="cartao">
+        <h2>Peça sua cotação</h2>
+        <p class="dica">Grátis e sem compromisso.</p>
+        <form class="ms-form" novalidate>
+          <div class="campo">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
+            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
+          </div>
+          <div class="campo">
+            <label for="f-tel">WhatsApp com DDD</label>
+            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 98765-4321" required aria-describedby="f-tel-e">
+            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (21) 98765-4321.</div>
+          </div>
+          <div class="campo">
+            <label for="f-idades">Idade de cada pessoa do plano</label>
+            <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 34, 32 e 5" required aria-describedby="f-idades-e">
+            <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 34, 32 e 5.</div>
+          </div>
+          <div class="campo">
+            <label for="f-cidade">Cidade</label>
+            <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Rio de Janeiro" required aria-describedby="f-cidade-e">
+            <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
+          </div>
+          <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato por WhatsApp ou telefone e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+          <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+          <button class="btn btn-full" type="submit">Quero minha cotação Leve Saúde</button>
+          <p class="nota">Resposta rápida pelo WhatsApp • Sem compromisso</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="hero-texto">
+      <p class="sub">Conte quem vai entrar no plano e onde vocês moram. Um consultor da CGD Corretora compara as opções Leve Saúde e explica tudo pelo WhatsApp.</p>
+      <ul class="beneficios">
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg></span><div><b>Cotação sem custo</b><span>Você só paga se decidir contratar o plano.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></svg></span><div><b>Atendimento pelo WhatsApp</b><span>Um consultor de verdade responde suas dúvidas.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Rio de Janeiro</b><span>Cotação para a região atendida pela Leve Saúde.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="atalhos-sec" aria-label="Atalhos">
+  <div class="wrap">
+    <ul class="atalhos rv">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M2 21h20M12 8v5M9.5 10.5h5M9 21v-4h6v4"/></svg><b>Rede credenciada Leve</b><span>Hospitais, clínicas e laboratórios perto de você.</span><a href="#duvidas" data-abre="rede">Saiba mais <svg aria-hidden="true" style="width:16px;height:16px;margin:0"><use href="#i-seta"/></svg></a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>Planos disponíveis</b><span>Opções para você, sua família ou sua empresa.</span><a href="#planos">Saiba mais <svg aria-hidden="true" style="width:16px;height:16px;margin:0"><use href="#i-seta"/></svg></a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="11" rx="2"/><path d="M16 9l5-3v10l-5-3"/><path d="M8 20h5"/></svg><b>Consulta online</b><span>Veja na cotação como funciona o atendimento a distância.</span><a href="#duvidas" data-abre="online">Saiba mais <svg aria-hidden="true" style="width:16px;height:16px;margin:0"><use href="#i-seta"/></svg></a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><b>Fale com um corretor</b><span>Tire dúvidas antes de decidir, sem custo.</span><a data-wa href="#">Saiba mais <svg aria-hidden="true" style="width:16px;height:16px;margin:0"><use href="#i-seta"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="roxo" id="planos" aria-labelledby="t-planos">
+  <div class="wrap">
+    <h2 id="t-planos" class="rv">O plano Leve Saúde certo para o seu momento e o seu bolso</h2>
+    <p class="intro rv">Diga quem vai entrar no plano e a gente mostra as opções que cabem no seu perfil, com valores, rede e carências.</p>
+    <div class="planos">
+      <article class="plano rv">
+        <span class="tag">Para você</span>
+        <h3>Individual</h3>
+        <p>Para quem quer um plano só seu, com rede no Rio de Janeiro.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Comparação das opções disponíveis</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Explicação de carências e coparticipação</li>
+        </ul>
+        <a class="btn btn-full" href="#cotacao" data-ir-form>Cotar plano individual</a>
+      </article>
+      <article class="plano rv">
+        <span class="tag">Para a família</span>
+        <h3>Familiar</h3>
+        <p>Para incluir cônjuge, filhos e outros dependentes no mesmo contrato.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Valor calculado pela idade de cada pessoa</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Ajuda com a documentação de todos</li>
+        </ul>
+        <a class="btn btn-full" href="#cotacao" data-ir-form>Cotar plano familiar</a>
+      </article>
+      <article class="plano rv">
+        <span class="tag">Para empresas</span>
+        <h3>Empresarial</h3>
+        <p>Para empresas e MEI que querem oferecer plano aos sócios e funcionários.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Regras de contratação explicadas</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Acompanhamento até a ativação</li>
+        </ul>
+        <a class="btn btn-full" href="#cotacao" data-ir-form>Cotar plano empresarial</a>
+      </article>
+    </div>
+    <p class="obs">As modalidades e os valores dependem da operadora, do perfil e da região. O consultor confirma o que está disponível para você.</p>
+  </div>
+</section>
+
+<section class="porque" id="por-que" aria-labelledby="t-porque">
+  <div class="wrap">
+    <div class="foto rv"><img src="../assets/lv/familia.jpg" width="1000" height="667" alt="Família sorrindo ao ar livre no fim da tarde" loading="lazy"></div>
+    <div class="rv">
+      <h2 id="t-porque">Por que cotar com a CGD Corretora</h2>
+      <p class="intro">A CGD Corretora é uma corretora de seguros e planos de saúde. A gente intermedeia a contratação, e o contrato é assinado direto com a operadora.</p>
+      <ul class="motivos">
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><b>Comparação clara</b><span>Rede, coberturas, carências e reajustes explicados antes de você decidir.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Sem custo para você</b><span>A corretora é remunerada pela operadora só se você contratar.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Do começo ao fim</b><span>Ajudamos com a documentação e acompanhamos até o plano ficar ativo.</span></div></li>
+      </ul>
+      <!-- Depoimentos: entram aqui quando houver depoimentos reais de clientes da CGD Corretora, com autorização. -->
+    </div>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duv">
+  <div class="wrap">
+    <div class="lado rv">
+      <h2 id="t-duv">Perguntas frequentes</h2>
+      <p>Não achou sua resposta? O consultor tira qualquer dúvida durante a cotação.</p>
+    </div>
+    <div class="acordeao rv">
+      <details id="faq-rede"><summary>Em quais regiões a Leve Saúde atende?</summary><p>Fazemos cotações para o estado do Rio de Janeiro. A rede credenciada e a área de cobertura dependem do plano escolhido, e o consultor confirma os hospitais e clínicas perto do seu endereço.</p></details>
+      <details id="faq-online"><summary>O plano tem consulta online?</summary><p>As formas de atendimento, como consulta a distância, variam conforme o plano. Na cotação, o consultor explica o que cada opção inclui.</p></details>
+      <details><summary>Vou ter carência?</summary><p>As carências seguem as regras da ANS e da operadora. Em alguns casos dá para reduzi-las, por exemplo com portabilidade de um plano anterior. O consultor avalia o seu caso.</p></details>
+      <details><summary>O plano tem coparticipação?</summary><p>Depende do plano. Com coparticipação, você paga uma parte de algumas consultas e exames e a mensalidade costuma ser menor. Mostramos as opções com e sem coparticipação disponíveis para você.</p></details>
+      <details><summary>Quais documentos preciso para contratar?</summary><p>Em geral, documento com foto, CPF e comprovante de residência de cada pessoa do plano. Para plano empresarial, também os documentos da empresa. O consultor confirma a lista antes de você enviar.</p></details>
+      <details><summary>A cotação é feita pela Leve Saúde?</summary><p>Não. A cotação é feita pela CGD Corretora, que intermedeia a contratação. O contrato é assinado diretamente com a operadora.</p></details>
+      <details><summary>Por que vocês pedem as idades?</summary><p>O preço do plano muda conforme a faixa etária de cada pessoa e a cidade.</p></details>
+      <details><summary>O que vocês fazem com meus dados?</summary><p>Usamos só para entrar em contato sobre esta cotação. Veja a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="t-final">
+  <div class="wrap">
+    <div class="caixa rv">
+      <h2 id="t-final">Pronto para fazer sua cotação?</h2>
+      <p>Leva menos de 1 minuto. Um consultor chama você no WhatsApp com as opções Leve Saúde para o seu perfil.</p>
+      <a class="btn" href="#cotacao" data-ir-form>Quero minha cotação Leve Saúde</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" data-proprio>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>CGD Corretora</h4><p>Corretora de seguros e planos de saúde.</p></div>
+      <details class="dados dobra"><summary><h4>Dados da empresa</h4></summary>
+        <div data-s="razaoSocial"></div>
+        <div>CNPJ <span data-s="cnpj"></span></div>
+        <div>Registro SUSEP <span data-s="susep"></span></div>
+        <div data-s="endereco"></div>
+      </details>
+      <details class="dobra"><summary><h4>Atendimento</h4></summary>
+        <a id="rod-tel" href="#"><span data-s="telefone"></span></a>
+        <a id="rod-mail" href="#"><span data-s="email"></span></a>
+        <span data-s="horario"></span>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+      </details>
+    </div>
+    <div class="legal"><strong>A CGD Corretora é uma corretora parceira e não representa oficialmente a Leve Saúde. Valores e condições sujeitos à análise da operadora.</strong> A marca Leve Saúde pertence à operadora. Coberturas, carências e rede credenciada variam conforme o plano, a idade e a região, e seguem as regras da operadora e da ANS. © <span id="ano"></span> CGD Corretora.</div>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <a class="btn" href="#cotacao" data-ir-form tabindex="-1">Fazer cotação</a>
+</div>
+<a class="wa-flut" data-wa href="#" aria-label="Fale no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/lv-cotacao.js"></script>
+</body>
+</html>
