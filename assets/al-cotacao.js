@@ -74,12 +74,7 @@
       var btn = f.querySelector('button[type="submit"]');
       btn.disabled = true; btn.textContent = 'Enviando...';
       var go = function () { location.href = 'obrigado.html'; };
-      if (S.formEndpoint) {
-        fetch(S.formEndpoint, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(dados)
-        }).then(go, go);
-      } else { go(); }
+      enviarLead(dados, go);
     });
   });
 

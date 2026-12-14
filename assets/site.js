@@ -59,6 +59,21 @@ window.SITE = {
     var k = el.getAttribute('data-s'); if (S[k] !== undefined) el.textContent = S[k];
   });
 
+  /* ---------- Envio do lead para SITE.formEndpoint ---------- */
+  // Planilha Google (Apps Script) recebe texto simples sem CORS; outros destinos recebem JSON.
+  // Se o destino demorar mais de 4 segundos, segue para a página de obrigado mesmo assim.
+  window.enviarLead = function (dados, depois) {
+    var url = S.formEndpoint, feito = false;
+    var fim = function () { if (!feito) { feito = true; depois(); } };
+    if (!url) return fim();
+    setTimeout(fim, 4000);
+    var gs = /script\.google(usercontent)?\.com/.test(url);
+    fetch(url, gs
+      ? { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) }
+      : { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dados) }
+    ).then(fim, fim);
+  };
+
   /* ---------- Pixel do Meta ---------- */
   // Não roda na página de revisão (hub). Nenhum dado do formulário é enviado ao Meta.
   var pixel = String(S.metaPixel || '').replace(/\D/g, '');

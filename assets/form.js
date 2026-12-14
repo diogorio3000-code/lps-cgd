@@ -50,11 +50,6 @@
 
     var btn = $('enviar'); btn.disabled = true; btn.textContent = 'Enviando...';
     var go = function () { location.href = 'obrigado.html'; };
-    if (window.SITE.formEndpoint) {
-      fetch(window.SITE.formEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(dados)
-      }).then(go, go);
-    } else { go(); }
+    enviarLead(dados, go);
   });
 })();
