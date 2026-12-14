@@ -15,7 +15,7 @@ window.SITE = {
   desde: "1997",
   horario: "Segunda a sexta, das 8h30 às 17h30",
   // Para onde o lead vai (Formspree, Make, Zapier, Apps Script, CRM...). Vazio = só WhatsApp.
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbzQ2LO3SwlZoM1gmCDuXLtEIOjPbnaKtMdOjo3JVbumTaJp_O9fb3W_MaoX3qtV2lwm/exec",  // Planilha "Leads LPs CGD"
   // ID do Pixel do Meta (Gerenciador de Eventos > Fontes de dados). Só números. Vazio = pixel desligado.
   // Vale para as 7 LPs: PageView em todas as páginas e Lead para quem envia o formulário.
   metaPixel: "2516226575430713"   // Pixel Fale Com Seu Plano (CGD)
