@@ -1,30 +1,60 @@
-/* Formulário em etapas das LPs (mesma estrutura do faleconoscosaude.com.br):
-   1) região, cidade e bairro  2) pessoas, idades e CNPJ  3) plano atual  4) nome e WhatsApp.
-   Cada <form data-etapas> mantém o visual da sua LP: campos .campo, botões .btn e as cores da página.
+/* Formulário das LPs com cara de simulador (mesmo passo a passo do faleconoscosaude.com.br):
+   Etapa 1 · Seu perfil (idades e bairro) → "Montando sua simulação" → Etapa 2 · Receber valores (nome e celular).
+   Cada <form data-etapas> mantém o visual da sua LP: campos .campo, botões .btn e a cor da página (--et-cor).
    Configuração no próprio <form>:
-     data-operadora   nome da operadora no lead
+     data-operadora   nome da operadora (lead e resumo)
      data-campanha    campanha (opcional)
      data-tipo        tipo fixo do lead (opcional, ex.: "Individual 44+")
-     data-regioes     "RJ,GSP,BS" (uma só = região fixa, sem botões)
-     data-ph-cidade   exemplo do campo cidade;  data-ph-tel  exemplo do WhatsApp
-     data-cnpj="sim"  só CNPJ (não pergunta, mostra o campo CNPJ)
-     data-pfpj        etapa inicial Pessoa física / Empresa (PJ)
-     data-email       pede e-mail na última etapa
-     data-vidas-min   menor número de pessoas (padrão 1)
-     data-lgpd        caixa de autorização na última etapa
-   O botão de envio e as notas abaixo dele são os que já estavam no formulário. */
+     data-regioes     "RJ,GSP,BS": regiões da LP, vão no lead
+     data-ph-bairro   exemplo do bairro;  data-ph-tel  exemplo do celular
+     data-cnpj="sim"  só CNPJ: pede o CNPJ (opcional) no perfil
+     data-pfpj        antes do perfil, escolha Pessoa física / Empresa (PJ)
+     data-email       pede e-mail junto com nome e celular
+     data-vidas-min   começa com esse número de pessoas (padrão 1) */
 (function () {
   var REG = { RJ: 'Rio de Janeiro', GSP: 'Grande São Paulo', BS: 'Litoral SP' };
+  var UF = { RJ: 'RJ', GSP: 'SP', BS: 'SP' };
+  // WhatsApp de cada região (os mesmos do faleconoscosaude.com.br)
+  var FONES = { RJ: '552139270750', GSP: '551152360322', BS: '551320120350' };
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var uid = 0;
-  // rola só na vertical, descontando o cabeçalho fixo (scrollIntoView também rolava a página para o lado)
+
+  function regiaoPeloDDD(tel) {
+    var ddd = Number(String(tel || '').replace(/\D/g, '').slice(0, 2));
+    if (ddd === 13) return 'BS';
+    if (ddd >= 11 && ddd <= 19) return 'GSP';
+    return 'RJ';
+  }
+
+  // Lead no BrokOne: os mesmos endereços e campos do faleconoscosaude.com.br.
+  // As LPs ficam em outro domínio, então o envio vai sem esperar resposta (no-cors, texto simples).
+  var BROKONE = 'https://athflfspmujsenqeqexc.supabase.co/functions/v1/';
+  function salvaBrokOne(d, reg, campanha) {
+    var p = new URLSearchParams(location.search), g = function (k) { return p.get(k) || ''; };
+    var lead = {
+      campanha: campanha, operadora_desejada: d.operadora, nome: d.nome, whatsapp: d.telefone,
+      estado: UF[reg], cidade: { RJ: 'Rio de Janeiro', GSP: 'São Paulo', BS: 'Litoral SP' }[reg], bairro: d.bairro,
+      idades: d.idades.split(', ').join(' | '), quantidade_pessoas: d.vidas,
+      possui_cnpj: d.cnpj ? 'Sim' : (/PJ|CNPJ/.test(d.tipo) ? 'Sim' : ''), cnpj: d.cnpj, profissao_formacao: '',
+      possui_plano: '', operadora_atual: '', email: d.email,
+      autoriza_mensagens: 'nao', autorizacao_texto: '', autorizacao_versao: '',
+      origem: 'faleconoscosaude.com.br', utm_source: g('utm_source'), utm_medium: g('utm_medium'), utm_campaign: g('utm_campaign'),
+      utm_content: g('utm_content'), utm_term: g('utm_term'), gclid: g('gclid'), gbraid: g('gbraid'), wbraid: g('wbraid'),
+      fbclid: g('fbclid'), landing_page: location.href
+    };
+    var fn = d.operadora === 'Prevent Senior' ? 'prevent-lead-ingest' : (d.operadora === 'MedSênior' ? 'website-lead-ingest' : 'faleconosco-lead-ingest');
+    try {
+      fetch(BROKONE + fn, { method: 'POST', mode: 'no-cors', keepalive: true, cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) });
+    } catch (_) {}
+  }
+
+  // rola só na vertical, descontando o cabeçalho fixo
   function rolaAte(alvo) {
     var topo = document.querySelector('.topo'), h = 0;
     if (topo && /fixed|sticky/.test(getComputedStyle(topo).position)) h = topo.getBoundingClientRect().bottom;
     window.scrollTo({ top: Math.max(0, alvo.getBoundingClientRect().top + scrollY - h - 12), left: 0, behavior: calmo ? 'auto' : 'smooth' });
   }
-
-  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function mascaraTel(inp) {
     inp.addEventListener('input', function () {
@@ -47,192 +77,193 @@
   function campo(id, label, attrs, extra) {
     return '<div class="campo"><label for="' + id + '">' + label + (extra || '') + '</label><input id="' + id + '" ' + attrs + '></div>';
   }
-  function opcoes(nome, lista, cols) {
-    return '<div class="et-ops" role="group" style="--cols:' + (cols || lista.length) + '">' + lista.map(function (o) {
-      return '<button type="button" class="et-op" data-g="' + nome + '" data-v="' + esc(o[0]) + '" aria-pressed="false">' + o[1] + '</button>';
-    }).join('') + '</div>';
-  }
+  function juntaIdades(a) { return a.length === 1 ? a[0] + ' anos' : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] + ' anos'; }
 
   document.querySelectorAll('form[data-etapas]').forEach(function (f) {
-    var n = ++uid, P = 'et' + n + '-';
-    var ds = f.dataset;
-    var regioes = (ds.regioes || 'RJ,GSP,BS').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-    var fixa = regioes.length === 1 ? regioes[0] : '';
-    var cnpjFixo = ds.cnpj === 'sim';
-    var pfpj = f.hasAttribute('data-pfpj');
-    var vMin = parseInt(ds.vidasMin || '1', 10);
+    var P = 'et' + (++uid) + '-', ds = f.dataset;
+    var regCodigos = (ds.regioes || 'RJ').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return REG[s]; });
+    if (!regCodigos.length) regCodigos = ['RJ'];
+    var cnpjFixo = ds.cnpj === 'sim', pfpj = f.hasAttribute('data-pfpj'), comEmail = f.hasAttribute('data-email');
+    var vMin = Math.max(1, parseInt(ds.vidasMin || '1', 10));
+    var operadora = ds.operadora || '';
 
-    // guarda o botão de envio e as notas que vinham depois dele
-    var envio = f.querySelector('button[type="submit"]');
-    var notas = [];
+    // guarda o botão de envio (classes da LP) e as notas que vinham depois dele
+    var envio = f.querySelector('button[type="submit"]'), notas = [];
     if (envio) { var s = envio.nextElementSibling; while (s) { notas.push(s); s = s.nextElementSibling; } }
-    var textoEnvio = envio ? envio.textContent.trim() : 'Obter meu preço';
-    var classeEnvio = envio ? envio.className.replace(/\bbtn-full\b/, '').trim() : 'btn';
-    var classeBtn = classeEnvio.split(/\s+/).filter(function (c) { return /^btn/.test(c); }).join(' ') || 'btn';
+    var classeEnvio = envio ? envio.className : 'btn btn-full';
     while (f.firstChild) f.removeChild(f.firstChild);
     f.classList.add('et-form');
     f.setAttribute('novalidate', '');
 
-    var etapas = [];
-    if (pfpj) etapas.push('tipo');
-    etapas.push('regiao', 'pessoas', 'plano', 'dados');
-    var total = etapas.length;
+    var html = '<div class="et-prog" aria-live="polite"><div class="et-meta"><span class="et-lbl"></span><span class="et-pct"></span></div><div class="et-barra"><i></i></div></div>';
 
-    var html = '<div class="et-prog" aria-live="polite"><div class="et-meta"><span class="et-lbl">Etapa 1 de ' + total + '</span><span class="et-pct">' + Math.round(100 / total) + '%</span></div>' +
-      '<div class="et-barra"><i></i></div></div>';
+    if (pfpj) html += '<div class="et-step" data-e="tipo"><h3 class="et-tit">Para quem é o plano?</h3><p class="et-sub">Escolha uma opção para começar a simulação.</p>' +
+      '<div class="et-ops et-ops-grande" role="group">' +
+      '<button type="button" class="et-op" data-v="Pessoa física"><b>Pessoa física</b><span>Para você e sua família</span></button>' +
+      '<button type="button" class="et-op" data-v="Empresa (PJ)"><b>Empresa (PJ)</b><span>CNPJ ou MEI</span></button></div></div>';
 
-    if (pfpj) html += '<div class="et-step" data-e="tipo"><h3 class="et-tit">Para quem é o plano?</h3><p class="et-sub">Escolha uma opção para começar.</p>' +
-      '<div class="et-ops et-ops-grande" role="group" style="--cols:2">' +
-      '<button type="button" class="et-op" data-g="tipo" data-v="Pessoa física" aria-pressed="false"><b>Pessoa física</b><span>Para você e sua família</span></button>' +
-      '<button type="button" class="et-op" data-g="tipo" data-v="Empresa (PJ)" aria-pressed="false"><b>Empresa (PJ)</b><span>CNPJ ou MEI</span></button></div>' +
-      '<p class="et-erro" hidden>Escolha uma das opções.</p></div>';
-
-    html += '<div class="et-step" data-e="regiao">' +
-      (fixa ? '<h3 class="et-tit">Onde você mora?</h3><p class="et-sub">Informe sua cidade e seu bairro em ' + REG[fixa] + '.</p>'
-            : '<h3 class="et-tit">Onde você deseja atendimento?</h3><p class="et-sub">Selecione a região e informe sua localização.</p>' +
-              opcoes('regiao', regioes.map(function (r) { return [r, REG[r] || r]; }), regioes.length)) +
-      '<div class="duas">' + campo(P + 'cidade', 'Cidade', 'name="cidade" autocomplete="address-level2" placeholder="' + esc(ds.phCidade || '') + '"') +
-      campo(P + 'bairro', 'Bairro', 'name="bairro" autocomplete="address-level3"') + '</div>' +
-      '<p class="et-erro" hidden>' + (fixa ? 'Informe cidade e bairro.' : 'Selecione a região e informe cidade e bairro.') + '</p></div>';
-
-    var vOpts = '<option value="">Selecione</option>';
-    for (var i = vMin; i <= 4; i++) vOpts += '<option value="' + i + '">' + i + (i === 1 ? ' pessoa' : ' pessoas') + '</option>';
-    vOpts += '<option value="5+">5 ou mais</option>';
-    html += '<div class="et-step" data-e="pessoas"><h3 class="et-tit">Quem vai entrar no plano?</h3><p class="et-sub">Informe a quantidade de pessoas e a idade de cada uma.</p>' +
-      '<div class="duas"><div class="campo"><label for="' + P + 'vidas">Quantas pessoas?</label><select id="' + P + 'vidas" name="vidas">' + vOpts + '</select></div>' +
-      '<div class="campo et-exato" hidden><label for="' + P + 'exato">Quantidade exata</label><input id="' + P + 'exato" type="number" inputmode="numeric" min="5" max="99"></div></div>' +
-      '<div class="et-idades" hidden><p class="et-rot">Informe a idade de cada pessoa</p><div class="et-idades-grid"></div></div>' +
-      (cnpjFixo || pfpj ? '' : '<div class="et-bloco"><p class="et-rot">Possui CNPJ?</p>' + opcoes('cnpj', [['Sim', 'Sim'], ['Não', 'Não']], 2) + '</div>') +
+    html += '<div class="et-step" data-e="perfil"><h3 class="et-tit">Quem vai entrar no plano?</h3><p class="et-sub">Informe a idade de cada pessoa e o bairro onde mora.</p>' +
+      '<p class="et-rot" id="' + P + 'idades-t">Idade de cada pessoa</p><div class="et-idades" role="group" aria-labelledby="' + P + 'idades-t"></div>' +
+      '<button type="button" class="et-add">+ Adicionar pessoa</button>' +
+      campo(P + 'bairro', 'Bairro onde você mora', 'name="bairro" autocomplete="address-level3" placeholder="Ex.: ' + esc(ds.phBairro || 'Barra da Tijuca') + '"') +
       '<div class="et-cnpj"' + (cnpjFixo ? '' : ' hidden') + '>' + campo(P + 'cnpj', 'CNPJ', 'name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"', ' <small>(opcional)</small>') + '</div>' +
-      '<p class="et-erro" hidden>Informe a quantidade de pessoas e todas as idades' + (cnpjFixo || pfpj ? '' : ', e se possui CNPJ') + '.</p></div>';
+      '<p class="et-erro" hidden>Informe a idade de cada pessoa e o seu bairro.</p>' +
+      '<div class="et-acoes"><button type="button" class="' + esc(classeEnvio) + ' et-simular">Simular agora →</button></div></div>';
 
-    html += '<div class="et-step" data-e="plano"><h3 class="et-tit">Você já possui plano de saúde?</h3><p class="et-sub">Se já possui, informe também sua operadora atual.</p>' +
-      opcoes('plano', [['Sim', 'Sim, já tenho'], ['Não', 'Não tenho']], 2) +
-      '<div class="et-operadora" hidden>' + campo(P + 'operadora', 'Operadora atual', 'name="operadoraAtual"') + '</div>' +
-      '<p class="et-erro" hidden>Informe se você já possui plano.</p></div>';
+    html += '<div class="et-step" data-e="montando"><div class="et-load" role="status" aria-live="polite"><div class="et-spin"></div><strong>Montando sua simulação…</strong><ul class="et-checks"></ul></div></div>';
 
-    html += '<div class="et-step" data-e="dados"><h3 class="et-tit">Para finalizar</h3><p class="et-sub">Informe seus dados para receber sua cotação pelo WhatsApp.</p>' +
-      campo(P + 'nome', 'Nome', 'name="nome" autocomplete="name"') +
-      campo(P + 'tel', 'WhatsApp com DDD', 'name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + esc(ds.phTel || '(21) 98765-4321') + '"') +
-      (f.hasAttribute('data-email') ? campo(P + 'email', 'E-mail', 'name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"') : '') +
-      (f.hasAttribute('data-lgpd') ? '<label class="consent"><input type="checkbox" name="lgpd"><span>Aceito receber contato da CGD Corretora por WhatsApp ou telefone e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a> (LGPD).</span></label>' : '') +
-      '<p class="et-erro" hidden>Informe seu nome e WhatsApp' + (f.hasAttribute('data-email') ? ' e e-mail' : '') + (f.hasAttribute('data-lgpd') ? ', e marque a autorização' : '') + '.</p></div>';
+    html += '<div class="et-step" data-e="contato"><p class="et-pronta">Simulação pronta para envio</p><h3 class="et-tit">Para onde enviamos os valores?</h3>' +
+      '<p class="et-sub">Os preços da sua simulação chegam pelo WhatsApp, e um consultor fica à disposição para tirar dúvidas.</p>' +
+      '<div class="et-resumo"><div><small>Sua simulação</small><span class="et-resumo-txt"></span></div><button type="button" class="et-alterar">Alterar</button></div>' +
+      campo(P + 'nome', 'Nome', 'name="nome" autocomplete="name" placeholder="Seu nome"') +
+      campo(P + 'tel', 'Celular', 'name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="' + esc(ds.phTel || '(21) 99999-9999') + '"') +
+      (comEmail ? campo(P + 'email', 'E-mail', 'name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"') : '') +
+      '<p class="et-erro" hidden>Informe seu nome e um celular com DDD' + (comEmail ? ', e um e-mail válido' : '') + '.</p>' +
+      '<button type="submit" class="' + esc(classeEnvio) + ' et-enviar">Obter meu preço</button>' +
+      '<p class="et-aviso">Seus dados são tratados pela CGD Corretora para preparar sua cotação e continuar o atendimento pelo WhatsApp, podendo ser compartilhados com operadoras para esse fim. <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p></div>';
 
-    html += '<div class="et-acoes"><button type="button" class="et-voltar" hidden>← Voltar</button>' +
-      '<button type="button" class="' + classeBtn + ' et-seguir">Continuar →</button>' +
-      '<button type="submit" class="' + classeEnvio + ' et-enviar" hidden>' + esc(textoEnvio) + '</button></div>';
     f.innerHTML = html;
-    notas.forEach(function (x) { f.appendChild(x); });
-
-    var seguir = f.querySelector('.et-seguir'), enviar = f.querySelector('.et-enviar'), voltar = f.querySelector('.et-voltar');
+    notas.forEach(function (x) { if (!x.matches('.consent, .err-lgpd')) f.querySelector('[data-e="contato"]').appendChild(x); });
+    f.querySelectorAll('[data-e="contato"] .lgpd').forEach(function (x) { x.remove(); }); // o aviso de dados já vai abaixo do botão
 
     var q = function (s) { return f.querySelector(s); };
     var val = function (nm) { var e = q('[name="' + nm + '"]'); return e ? e.value.trim() : ''; };
-    var esc_ = {}; // escolhas dos botões
-    if (fixa) esc_.regiao = fixa;
-    if (cnpjFixo) esc_.cnpj = 'Sim';
+    var lbl = q('.et-lbl'), pct = q('.et-pct'), barra = q('.et-barra i');
+    var passos = {}; f.querySelectorAll('.et-step').forEach(function (st) { passos[st.getAttribute('data-e')] = st; });
+    var tipo = '', simulando = false, atual = null;
+    var nEt = pfpj ? 3 : 2;
     mascaraTel(q('[name="telefone"]'));
     if (q('[name="cnpj"]')) mascaraCnpj(q('[name="cnpj"]'));
 
-    // botões de escolha
-    f.querySelectorAll('.et-op').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var g = b.getAttribute('data-g');
-        f.querySelectorAll('.et-op[data-g="' + g + '"]').forEach(function (o) { var on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        esc_[g] = b.getAttribute('data-v');
-        if (g === 'cnpj') q('.et-cnpj').hidden = esc_.cnpj !== 'Sim';
-        if (g === 'plano') q('.et-operadora').hidden = esc_.plano !== 'Sim';
-        if (g === 'tipo') { q('.et-cnpj').hidden = esc_.tipo !== 'Empresa (PJ)'; setTimeout(function () { ir(atual + 1); }, 150); }
-        var step = b.closest('.et-step'); step.querySelector('.et-erro').hidden = true;
+    function mostra(nome, p, texto, rolar) {
+      atual = nome;
+      Object.keys(passos).forEach(function (k) { passos[k].hidden = k !== nome; passos[k].classList.toggle('on', k === nome); });
+      barra.style.width = p + '%'; pct.textContent = p + '%'; lbl.textContent = texto;
+      if (rolar !== false && innerWidth <= 900) {
+        var t = f.getBoundingClientRect().top;
+        if (t < 60 || t > innerHeight * 0.5) rolaAte(f);
+      }
+    }
+    var etPerfil = function () { return 'Etapa ' + (pfpj ? 2 : 1) + ' de ' + nEt + ' · Seu perfil'; };
+    var pctPerfil = pfpj ? 67 : 50;
+
+    // idades: uma linha por pessoa, com "+ Adicionar pessoa" e remover
+    var lista = q('.et-idades');
+    function renumera() {
+      var linhas = lista.querySelectorAll('.et-idade');
+      linhas.forEach(function (l, i) {
+        var inp = l.querySelector('input'); inp.setAttribute('aria-label', 'Idade da pessoa ' + (i + 1));
+        var rm = l.querySelector('.et-rm'); rm.hidden = linhas.length <= vMin; rm.setAttribute('aria-label', 'Remover pessoa ' + (i + 1));
       });
-    });
-
-    // pessoas e idades
-    var selV = q('[name="vidas"]'), exato = q('.et-exato'), exatoIn = exato.querySelector('input');
-    var idadesBox = q('.et-idades'), grid = q('.et-idades-grid');
-    function qtd() { return selV.value === '5+' ? Math.min(99, parseInt(exatoIn.value, 10) || 0) : parseInt(selV.value, 10) || 0; }
-    function montaIdades() {
-      var k = qtd(), atuais = [].map.call(grid.querySelectorAll('input'), function (x) { return x.value; });
-      grid.innerHTML = '';
-      for (var j = 0; j < k; j++) {
-        var id = P + 'idade' + j;
-        var c = el('div', 'campo', '<label for="' + id + '">Pessoa ' + (j + 1) + '</label><input id="' + id + '" class="et-idade" inputmode="numeric" maxlength="3" placeholder="Idade">');
-        var inp = c.querySelector('input'); inp.value = atuais[j] || '';
-        inp.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 3); });
-        grid.appendChild(c);
-      }
-      idadesBox.hidden = k === 0;
     }
-    selV.addEventListener('change', function () { exato.hidden = selV.value !== '5+'; if (selV.value === '5+' && !exatoIn.value) exatoIn.value = 5; montaIdades(); });
-    exatoIn.addEventListener('input', montaIdades);
-
-    var atual = 0, steps = f.querySelectorAll('.et-step'), lbl = q('.et-lbl'), pct = q('.et-pct'), barra = q('.et-barra i');
-    function mostra(i, rolar) {
-      atual = i;
-      steps.forEach(function (s, k) { s.hidden = k !== i; s.classList.toggle('on', k === i); });
-      var ult = i === total - 1, nome = etapas[i];
-      voltar.hidden = i === 0;
-      seguir.hidden = ult || nome === 'tipo';
-      enviar.hidden = !ult;
-      var p = Math.round((i + 1) / total * 100);
-      lbl.textContent = 'Etapa ' + (i + 1) + ' de ' + total; pct.textContent = p + '%'; barra.style.width = p + '%';
-      if (rolar) {
-        var top = f.getBoundingClientRect().top;
-        if (top < 70 || top > innerHeight * 0.6) rolaAte(f);
-        var foco = steps[i].querySelector('.et-op, input:not([type=checkbox]), select');
-        if (foco) setTimeout(function () { foco.focus({ preventScroll: true }); }, calmo ? 0 : 250);
-      }
+    function addIdade(foco) {
+      var l = document.createElement('div'); l.className = 'et-idade campo';
+      l.innerHTML = '<input type="text" inputmode="numeric" maxlength="3" placeholder="Ex.: ' + (lista.children.length ? '58' : '62') + '"><button type="button" class="et-rm">×</button>';
+      var inp = l.querySelector('input');
+      inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, '').slice(0, 3); });
+      l.querySelector('.et-rm').addEventListener('click', function () { l.remove(); renumera(); });
+      lista.appendChild(l); renumera();
+      if (foco) inp.focus();
     }
-    function valida(i) {
-      var nome = etapas[i], ok = true;
-      if (nome === 'tipo') ok = !!esc_.tipo;
-      if (nome === 'regiao') ok = !!esc_.regiao && val('cidade').length >= 2 && val('bairro').length >= 2;
-      if (nome === 'pessoas') {
-        var ids = grid.querySelectorAll('input');
-        ok = qtd() >= vMin && ids.length === qtd() && [].every.call(ids, function (x) { var a = parseInt(x.value, 10); return a >= 0 && a <= 120 && x.value !== ''; });
-        if (!cnpjFixo && !pfpj) ok = ok && !!esc_.cnpj;
-      }
-      if (nome === 'plano') ok = !!esc_.plano;
-      if (nome === 'dados') {
-        ok = val('nome').length >= 2 && val('telefone').replace(/\D/g, '').length >= 10;
-        if (q('[name="email"]')) ok = ok && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));
-        if (q('[name="lgpd"]')) ok = ok && q('[name="lgpd"]').checked;
-      }
-      steps[i].querySelector('.et-erro').hidden = ok;
+    for (var i = 0; i < vMin; i++) addIdade(false);
+    q('.et-add').addEventListener('click', function () { addIdade(true); });
+    var idades = function () { return [].map.call(lista.querySelectorAll('input'), function (x) { return x.value.trim(); }).filter(Boolean); };
+
+    function validaPerfil() {
+      var a = idades(), todas = lista.querySelectorAll('input').length;
+      var ok = a.length >= vMin && a.length === todas && a.every(function (x) { return +x >= 0 && +x <= 120; }) && val('bairro').length >= 2;
+      passos.perfil.querySelector('.et-erro').hidden = ok;
       return ok;
     }
-    function ir(i) { if (i > atual && !valida(atual)) return; mostra(i, true); }
-    seguir.addEventListener('click', function () { ir(atual + 1); });
-    voltar.addEventListener('click', function () { mostra(atual - 1, true); });
+
+    function simular() {
+      if (simulando || !validaPerfil()) return;
+      simulando = true;
+      var a = idades(), n = a.length, pessoas = n === 1 ? '1 pessoa' : n + ' pessoas';
+      q('.et-resumo-txt').textContent = [operadora, pessoas + ' (' + juntaIdades(a) + ')', val('bairro')].filter(Boolean).join(' · ');
+      var checks = q('.et-checks'); checks.innerHTML = '';
+      var itens = ['Perfil: ' + pessoas, 'Faixas etárias: ' + juntaIdades(a), 'Região: ' + val('bairro')].map(function (t) {
+        var li = document.createElement('li'); li.textContent = t; checks.appendChild(li); return li;
+      });
+      mostra('montando', pfpj ? 83 : 75, 'Montando sua simulação');
+      var tick = calmo ? 200 : 550;
+      itens.forEach(function (li, k) { setTimeout(function () { li.classList.add('ok'); }, tick * (k + 1)); });
+      setTimeout(function () {
+        simulando = false;
+        mostra('contato', 100, 'Etapa ' + nEt + ' de ' + nEt + ' · Receber valores');
+        if (innerWidth > 900) q('[name="nome"]').focus();
+      }, tick * (itens.length + 1));
+    }
+    q('.et-simular').addEventListener('click', simular);
+    q('.et-alterar').addEventListener('click', function () { mostra(pfpj ? 'tipo' : 'perfil', pfpj ? 33 : pctPerfil, pfpj ? 'Etapa 1 de ' + nEt + ' · Para quem é' : etPerfil()); });
+    f.querySelectorAll('.et-op').forEach(function (b) {
+      b.addEventListener('click', function () {
+        f.querySelectorAll('.et-op').forEach(function (o) { o.classList.toggle('on', o === b); });
+        tipo = b.getAttribute('data-v');
+        q('.et-cnpj').hidden = !(cnpjFixo || tipo === 'Empresa (PJ)');
+        setTimeout(function () { mostra('perfil', pctPerfil, etPerfil()); }, 150);
+      });
+    });
     f.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && atual < total - 1) { e.preventDefault(); ir(atual + 1); }
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && atual === 'perfil') { e.preventDefault(); simular(); }
     });
 
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!valida(atual)) return;
-      var idades = [].map.call(grid.querySelectorAll('input'), function (x) { return x.value; });
-      var tipo = esc_.tipo || ds.tipo || (cnpjFixo ? 'Empresa ou MEI (CNPJ)' : (esc_.cnpj === 'Sim' ? 'Com CNPJ' : 'Sem CNPJ'));
-      var regiao = REG[esc_.regiao] || esc_.regiao || '';
+      if (atual !== 'contato') return;
+      var ok = val('nome').length >= 2 && val('telefone').replace(/\D/g, '').length >= 10;
+      if (comEmail) ok = ok && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));
+      passos.contato.querySelector('.et-erro').hidden = ok;
+      if (!ok) return;
+      var a = idades();
+      // Região: a da página, se for uma só; senão, pelo DDD do celular (igual ao faleconoscosaude).
+      var reg = regCodigos.length === 1 ? regCodigos[0] : regiaoPeloDDD(val('telefone'));
+      var regiao = REG[reg] || '';
+      var t = tipo || ds.tipo || (cnpjFixo ? 'Empresa ou MEI (CNPJ)' : '');
+      var campanha = ds.campanha || '';
+      if (tipo) campanha += (campanha ? ' ' : '') + (tipo === 'Empresa (PJ)' ? 'PJ' : 'PF');
       var dados = {
-        operadora: ds.operadora || '', campanha: ds.campanha || '',
-        nome: val('nome'), telefone: val('telefone'), email: val('email'), tipo: tipo,
-        vidas: String(qtd()), idades: idades.join(', '),
-        cidade: val('cidade') + (val('bairro') ? ' - ' + val('bairro') : ''),
-        regiao: regiao, bairro: val('bairro'),
-        possuiCnpj: esc_.cnpj || (esc_.tipo === 'Empresa (PJ)' ? 'Sim' : esc_.tipo ? 'Não' : ''), cnpj: val('cnpj'),
-        possuiPlano: esc_.plano || '', operadoraAtual: val('operadoraAtual'),
+        operadora: operadora, campanha: campanha,
+        nome: val('nome'), telefone: val('telefone'), email: val('email'), tipo: t,
+        vidas: String(a.length), idades: a.join(', '),
+        cidade: val('bairro') + (regiao ? ' (' + regiao + ')' : ''),
+        bairro: val('bairro'), regiao: regiao, cnpj: val('cnpj'),
         origem: location.href, utm: location.search, data: new Date().toISOString()
       };
-      dados.resumo = 'Região: ' + regiao + ' | Cidade: ' + dados.cidade + ' | Pessoas: ' + dados.vidas + ' | Idades: ' + dados.idades +
-        ' | ' + tipo + (dados.cnpj ? ' ' + dados.cnpj : '') + ' | Plano atual: ' + (dados.possuiPlano === 'Sim' ? (dados.operadoraAtual || 'Sim') : 'Não');
+      dados.resumo = q('.et-resumo-txt').textContent + (t ? ' · ' + t : '') + (dados.cnpj ? ' · CNPJ ' + dados.cnpj : '');
       try { sessionStorage.setItem('lead', JSON.stringify(dados)); } catch (_) {}
-      enviar.disabled = true; enviar.textContent = 'Enviando...';
-      var go = function () { location.href = 'obrigado.html'; };
-      if (window.enviarLead) window.enviarLead(dados, go); else go();
+
+      // Mensagem do WhatsApp no padrão que já chega hoje
+      var msg = 'Meu nome é ' + dados.nome + '. Quero saber mais do plano da ' + operadora + ' (' + UF[reg] + ').\n\n' +
+        'Abaixo, os meus dados:\n' +
+        '- Bairro: ' + dados.bairro + '\n' +
+        '- Qt. de pessoas: ' + dados.vidas + '\n' +
+        '- Idades: ' + a.join(', ') + '\n' +
+        '- Telefones e Wpp: ' + dados.telefone.replace(/\D/g, '') +
+        (dados.email ? '\n- E-mail: ' + dados.email : '') +
+        (t ? '\n- Tipo: ' + t : '') + (dados.cnpj ? '\n- CNPJ: ' + dados.cnpj : '') +
+        (campanha ? '\n- Campanha: ' + campanha : '');
+      var wa = 'https://wa.me/' + FONES[reg] + '?text=' + encodeURIComponent(msg);
+
+      var btn = q('.et-enviar'); btn.disabled = true; btn.textContent = 'Salvando seus dados...';
+      salvaBrokOne(dados, reg, campanha);
+      if (window.fbq) {
+        try {
+          fbq('track', 'Lead', {}, { eventID: 'lead-' + dados.data });
+          fbq('trackCustom', 'CadastroConcluido', {}, { eventID: 'lead-' + dados.data + '_cc' });
+          sessionStorage.setItem('leadPixel', dados.data);
+        } catch (_) {}
+      }
+      var foi = false, abre = function () {
+        if (foi) return; foi = true;
+        btn.textContent = 'Abrindo WhatsApp...';
+        setTimeout(function () { location.href = wa; }, 500);
+      };
+      if (window.enviarLead) window.enviarLead(dados, abre); else abre();
     });
 
-    mostra(0, false);
+    if (pfpj) mostra('tipo', 33, 'Etapa 1 de ' + nEt + ' · Para quem é', false);
+    else mostra('perfil', pctPerfil, etPerfil(), false);
   });
 
   // Botões "Quero minha cotação": rolam até o formulário e põem o foco na etapa aberta
@@ -242,7 +273,7 @@
       if (!alvo || !alvo.querySelector('form[data-etapas]')) return;
       e.preventDefault(); e.stopImmediatePropagation();
       rolaAte(alvo);
-      var foco = alvo.querySelector('.et-step.on .et-op, .et-step.on input:not([type=checkbox]), .et-step.on select');
+      var foco = alvo.querySelector('.et-step.on .et-op, .et-step.on input');
       if (foco) setTimeout(function () { foco.focus({ preventScroll: true }); }, 450);
     }, true);
   });
