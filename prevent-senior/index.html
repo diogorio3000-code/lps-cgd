@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Landing page de cotação de plano de saúde Prevent Senior feita pela CGD Corretora, corretora parceira. O formulário curto de nome, WhatsApp, cidade e idades é a primeira coisa da página. Visual em azul Prevent com títulos em caixa alta, cards brancos de vantagens, passos da cotação, dúvidas frequentes e botão de WhatsApp.">
 <meta name="description" content="Cotação de plano Prevent Senior pela CGD Corretora, corretora parceira. Sem custo, em um formulário curto.">
 <link rel="stylesheet" href="../assets/prevent.css">
+<link rel="stylesheet" href="../assets/etapas.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,31 +39,7 @@
       <div class="cartao">
         <h2 id="t-form">Cotação Prevent Senior</h2>
         <p class="dica">Grátis, sem compromisso, em menos de 1 minuto.</p>
-        <form class="ms-form" novalidate>
-          <div class="campo">
-            <label for="f-nome">Seu nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
-            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
-          </div>
-          <div class="campo">
-            <label for="f-tel">WhatsApp com DDD</label>
-            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required aria-describedby="f-tel-e">
-            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (11) 98765-4321.</div>
-          </div>
-          <div class="duas">
-            <div class="campo">
-              <label for="f-cidade">Cidade</label>
-              <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="São Paulo" required aria-describedby="f-cidade-e">
-              <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
-            </div>
-            <div class="campo">
-              <label for="f-idades">Idades</label>
-              <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 62 e 59" required aria-describedby="f-idades-e">
-              <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 62 e 59.</div>
-            </div>
-          </div>
-          <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato por WhatsApp ou telefone e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
-          <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+        <form data-etapas data-operadora="Prevent Senior" data-regioes="RJ,GSP" data-ph-cidade="São Paulo" data-ph-tel="(11) 98765-4321" data-lgpd novalidate>
           <button class="btn btn-pri btn-full" type="submit">Quero minha cotação grátis</button>
           <p class="seguro"><svg aria-hidden="true"><use href="#i-cadeado"/></svg>Usamos seus dados só para esta cotação.</p>
         </form>
@@ -187,5 +164,6 @@
 
 <script src="../assets/site.js"></script>
 <script src="../assets/ps-cotacao.js"></script>
+<script src="../assets/etapas.js"></script>
 </body>
 </html>

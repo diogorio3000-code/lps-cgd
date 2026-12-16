@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Landing page de cotação de plano de saúde Leve Saúde feita pela CGD Corretora, no Rio de Janeiro. O formulário curto de nome, WhatsApp, idades e cidade aparece logo no topo. Visual claro em off-white com botões laranja em pílula, seções roxo-ameixa com topo em arco, cards de planos, dúvidas frequentes e botão de WhatsApp.">
 <meta name="description" content="Cotação de plano Leve Saúde pela CGD Corretora. Sem custo, em um formulário curto, com resposta pelo WhatsApp.">
 <link rel="stylesheet" href="../assets/leve.css">
+<link rel="stylesheet" href="../assets/etapas.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -39,29 +40,7 @@
       <div class="cartao">
         <h2>Peça sua cotação</h2>
         <p class="dica">Grátis e sem compromisso.</p>
-        <form class="ms-form" novalidate>
-          <div class="campo">
-            <label for="f-nome">Nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
-            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
-          </div>
-          <div class="campo">
-            <label for="f-tel">WhatsApp com DDD</label>
-            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 98765-4321" required aria-describedby="f-tel-e">
-            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (21) 98765-4321.</div>
-          </div>
-          <div class="campo">
-            <label for="f-idades">Idade de cada pessoa do plano</label>
-            <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 34, 32 e 5" required aria-describedby="f-idades-e">
-            <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 34, 32 e 5.</div>
-          </div>
-          <div class="campo">
-            <label for="f-cidade">Cidade</label>
-            <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Rio de Janeiro" required aria-describedby="f-cidade-e">
-            <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
-          </div>
-          <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato por WhatsApp ou telefone e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
-          <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+        <form data-etapas data-operadora="Leve Saúde" data-regioes="RJ" data-ph-cidade="Rio de Janeiro" data-ph-tel="(21) 98765-4321" data-lgpd novalidate>
           <button class="btn btn-full" type="submit">Quero minha cotação Leve Saúde</button>
           <p class="nota">Resposta rápida pelo WhatsApp • Sem compromisso</p>
         </form>
@@ -204,5 +183,6 @@
 
 <script src="../assets/site.js"></script>
 <script src="../assets/lv-cotacao.js"></script>
+<script src="../assets/etapas.js"></script>
 </body>
 </html>

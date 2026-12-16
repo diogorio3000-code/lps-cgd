@@ -8,6 +8,7 @@
 <meta name="description" content="Cotação do plano de saúde Alice para microempresárias pela CGD Corretora, corretora parceira. A partir de 1 vida, no CNPJ ou MEI, com atendimento pelo WhatsApp.">
 <link rel="preload" as="image" href="../assets/al/hero.webp" type="image/webp">
 <link rel="stylesheet" href="../assets/alice.css">
+<link rel="stylesheet" href="../assets/etapas.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -39,43 +40,7 @@
       <div class="cartao">
         <h2>Peça sua cotação</h2>
         <p class="dica">Grátis e sem compromisso.</p>
-        <form class="al-form" novalidate data-tipo="Empresa ou MEI (CNPJ)">
-          <div class="campo">
-            <label for="f-nome">Nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
-            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
-          </div>
-          <div class="campo">
-            <label for="f-tel">WhatsApp com DDD</label>
-            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required aria-describedby="f-tel-e">
-            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (11) 98765-4321.</div>
-          </div>
-          <div class="campo">
-            <label for="f-email">E-mail</label>
-            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" required aria-describedby="f-email-e">
-            <div class="err" id="f-email-e">Digite um e-mail válido, por exemplo voce@email.com.</div>
-          </div>
-          <div class="duas">
-            <div class="campo">
-              <label for="f-vidas">Nº de vidas</label>
-              <select id="f-vidas" name="vidas" required aria-describedby="f-vidas-e">
-                <option value="">Escolha</option>
-                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-                <option>6 a 10</option><option>11 a 29</option><option>30 ou mais</option>
-              </select>
-              <div class="err" id="f-vidas-e">Escolha quantas pessoas.</div>
-            </div>
-            <div class="campo">
-              <label for="f-cidade">Cidade</label>
-              <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="São Paulo" required aria-describedby="f-cidade-e">
-              <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
-            </div>
-          </div>
-          <div class="campo">
-            <label for="f-idades">Idade de cada pessoa</label>
-            <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 34, 32 e 5" required aria-describedby="f-idades-e">
-            <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 34, 32 e 5.</div>
-          </div>
+        <form data-etapas data-operadora="Alice" data-regioes="RJ,GSP" data-ph-cidade="São Paulo" data-ph-tel="(11) 98765-4321" data-cnpj="sim" data-email novalidate>
           <button class="btn btn-full" type="submit">Quero minha cotação</button>
           <div class="form-pe">
             <p class="rapido"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-tempo>Atendimento rápido pelo WhatsApp</span></p>
@@ -223,5 +188,6 @@
 
 <script src="../assets/site.js"></script>
 <script src="../assets/al-cotacao.js"></script>
+<script src="../assets/etapas.js"></script>
 </body>
 </html>

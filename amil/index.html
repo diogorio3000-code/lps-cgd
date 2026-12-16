@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Landing page de cotação de plano de saúde Amil no Rio de Janeiro feita pela CGD Corretora, corretora parceira. Formulário curto no topo, selo da promoção de dezembro com 50% nas duas primeiras mensalidades a partir de 2 vidas, hospitais de referência como Pan Americano, Clínicas de Jacarepaguá, Vitória, Samaritano, Pró-Cardíaco e São Vicente de Paulo, tipos de plano, passos e dúvidas. Visual branco com azul elétrico e títulos azul-marinho.">
 <meta name="description" content="Cotação do plano de saúde Amil no Rio de Janeiro pela CGD Corretora, corretora parceira. Em dezembro, 50% de desconto nas duas primeiras mensalidades, a partir de 2 vidas.">
 <link rel="stylesheet" href="../assets/amil.css">
+<link rel="stylesheet" href="../assets/etapas.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -37,40 +38,7 @@
     <div class="hero-form" id="cotacao">
       <div class="cartao">
         <div class="promo"><span class="pct">50%</span><div><b>Desconto nas 2 primeiras mensalidades</b><small>Contratações em dezembro, a partir de 2 vidas.</small></div></div>
-        <form class="am-form" novalidate>
-          <div class="campo">
-            <label for="f-nome">Nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
-            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
-          </div>
-          <div class="campo">
-            <label for="f-tel">WhatsApp com DDD</label>
-            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 98765-4321" required aria-describedby="f-tel-e">
-            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (21) 98765-4321.</div>
-          </div>
-          <div class="duas">
-            <div class="campo">
-              <label for="f-vidas">Nº de vidas</label>
-              <select id="f-vidas" name="vidas" required aria-describedby="f-vidas-e">
-                <option value="">Escolha</option>
-                <option>2</option><option>3</option><option>4</option><option>5</option>
-                <option>6 a 10</option><option>11 a 29</option><option>30 ou mais</option>
-              </select>
-              <div class="err" id="f-vidas-e">Escolha quantas pessoas.</div>
-            </div>
-            <div class="campo">
-              <label for="f-cidade">Cidade/Estado</label>
-              <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Rio de Janeiro/RJ" required aria-describedby="f-cidade-e">
-              <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
-            </div>
-          </div>
-          <div class="campo">
-            <label for="f-idades">Idade de cada pessoa</label>
-            <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 40 e 38" required aria-describedby="f-idades-e">
-            <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 40 e 38.</div>
-          </div>
-          <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato da CGD Corretora sobre esta cotação, conforme a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a> (LGPD).</span></label>
-          <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+        <form data-etapas data-operadora="Amil" data-campanha="Dezembro 50% nas 2 primeiras mensalidades" data-regioes="RJ" data-ph-cidade="Rio de Janeiro" data-ph-tel="(21) 98765-4321" data-pfpj data-vidas-min="2" data-lgpd novalidate>
           <button class="btn btn-full btn-pilula" type="submit">Quero minha cotação grátis</button>
           <p class="nota"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg>Resposta em poucos minutos • Sem compromisso</p>
         </form>
@@ -218,5 +186,6 @@
 
 <script src="../assets/site.js"></script>
 <script src="../assets/am-cotacao.js"></script>
+<script src="../assets/etapas.js"></script>
 </body>
 </html>

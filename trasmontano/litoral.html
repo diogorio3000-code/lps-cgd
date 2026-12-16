@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Landing page da campanha Trasmontano 44+ no Litoral da CGD Corretora: plano de saúde a partir de 44 anos, formulário curto no topo, hospitais da rede no Litoral, vantagens, dúvidas e rodapé azul petróleo.">
 <meta name="description" content="Cotação do plano de saúde Trasmontano a partir de 44 anos na Baixada Santista, com o Hospital IGESP Litoral e unidades em Santos e São Vicente. Pela CGD Corretora, corretora parceira.">
 <link rel="stylesheet" href="../assets/trasmontano.css">
+<link rel="stylesheet" href="../assets/etapas.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -42,40 +43,7 @@
       <div class="cartao">
         <h2>Peça sua cotação grátis</h2>
         <p class="dica">Sem compromisso. Resposta pelo WhatsApp.</p>
-        <form class="tm-form" novalidate data-campanha="44+ Litoral" data-tipo="Individual 44+">
-          <div class="campo">
-            <label for="f-nome">Nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
-            <div class="err" id="f-nome-e">Escreva seu nome para continuar.</div>
-          </div>
-          <div class="campo">
-            <label for="f-tel">WhatsApp com DDD</label>
-            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required aria-describedby="f-tel-e">
-            <div class="err" id="f-tel-e">Digite o número com DDD, por exemplo (11) 98765-4321.</div>
-          </div>
-          <div class="duas">
-            <div class="campo">
-              <label for="f-cidade">Cidade</label>
-              <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Santos" required aria-describedby="f-cidade-e">
-              <div class="err" id="f-cidade-e">Escreva sua cidade.</div>
-            </div>
-            <div class="campo">
-              <label for="f-vidas">Vidas</label>
-              <select id="f-vidas" name="vidas" required aria-describedby="f-vidas-e">
-                <option value="">—</option>
-                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-                <option>6 a 10</option><option>11 a 29</option><option>30 ou mais</option>
-              </select>
-              <div class="err" id="f-vidas-e">Escolha quantas.</div>
-            </div>
-          </div>
-          <div class="campo">
-            <label for="f-idades">Idade de cada pessoa</label>
-            <input id="f-idades" name="idades" inputmode="numeric" placeholder="Ex.: 48 e 45" required aria-describedby="f-idades-e">
-            <div class="err" id="f-idades-e">Escreva a idade de cada pessoa, por exemplo 48 e 45.</div>
-          </div>
-          <label class="consent"><input type="checkbox" name="lgpd" required><span>Aceito receber contato da CGD Corretora por WhatsApp ou telefone e concordo com a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a> (LGPD).</span></label>
-          <p class="err-lgpd" hidden>Marque a caixa acima para enviar.</p>
+        <form data-etapas data-operadora="Trasmontano Saúde" data-campanha="44+ Litoral" data-tipo="Individual 44+" data-regioes="BS" data-ph-cidade="Santos" data-ph-tel="(13) 98765-4321" data-lgpd novalidate>
           <button class="btn btn-full" type="submit">Quero minha cotação</button>
           <p class="nota">Resposta pelo WhatsApp • Sem compromisso</p>
         </form>
@@ -235,5 +203,6 @@
 
 <script src="../assets/site.js"></script>
 <script src="../assets/tm-cotacao.js"></script>
+<script src="../assets/etapas.js"></script>
 </body>
 </html>

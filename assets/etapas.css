@@ -1,0 +1,35 @@
+/* Formulário em etapas: só a estrutura. Campos, rótulos e botões usam os estilos de cada LP (.campo, .btn).
+   --et-cor é a cor principal de cada LP, definida no CSS da própria LP. */
+.et-form [hidden]{display:none!important}
+.et-prog{margin:0 0 16px}
+.et-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;opacity:.8;margin-bottom:6px}
+.et-barra{height:6px;border-radius:99px;background:rgba(0,0,0,.09);overflow:hidden}
+.et-barra i{display:block;height:100%;width:25%;border-radius:inherit;background:var(--et-cor,#1a1a1a);transition:width .35s ease}
+.et-tit{font-size:19px;line-height:1.25;margin:0 0 4px}
+.et-sub{font-size:15px;line-height:1.4;margin:0 0 14px;opacity:.8}
+.et-rot{font-size:15px;font-weight:600;margin:4px 0 8px}
+.et-ops{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:8px;margin:0 0 14px}
+.et-op{min-height:50px;padding:10px 8px;border:1.5px solid rgba(0,0,0,.16);border-radius:8px;background:#fff;color:inherit;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer;transition:border-color .2s,background-color .2s,box-shadow .2s,transform .15s}
+.et-op:hover{border-color:var(--et-cor,#1a1a1a)}
+.et-op:active{transform:translateY(1px)}
+.et-op.on{border-color:var(--et-cor,#1a1a1a);background:var(--et-cor,#1a1a1a);color:#fff}
+.et-op:focus-visible{outline:3px solid var(--et-cor,#1a1a1a);outline-offset:2px}
+.et-ops-grande .et-op{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:76px;padding:14px 16px;text-align:left}
+.et-ops-grande .et-op b{font-size:17px}
+.et-ops-grande .et-op span{font-size:14px;font-weight:400;opacity:.8}
+.et-ops-grande .et-op.on span{opacity:.95}
+.et-idades-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.et-idades-grid .campo{margin-bottom:0}
+.et-idades{margin-bottom:12px}
+.et-bloco{margin-top:6px}
+.et-form .campo small{font-weight:400;opacity:.7}
+.et-erro{margin:4px 0 10px;font-size:14px;font-weight:600;color:#B3261E}
+.et-acoes{display:flex;gap:10px;align-items:stretch;margin-top:6px}
+.et-acoes .et-seguir,.et-acoes .et-enviar{flex:1;width:auto}
+.et-voltar{flex:none;min-height:48px;padding:0 16px;border:1.5px solid rgba(0,0,0,.16);border-radius:8px;background:#fff;color:inherit;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.et-voltar:hover{border-color:var(--et-cor,#1a1a1a)}
+.et-form .consent{margin-top:6px}
+.et-step.on{animation:et-in .25s ease}
+@keyframes et-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.et-step.on{animation:none}.et-barra i{transition:none}}
+@media (max-width:420px){.et-ops[style*="--cols:3"]{grid-template-columns:1fr}}
