@@ -32,7 +32,7 @@
   document.querySelectorAll('form.al-form').forEach(function (f) {
     var q = function (n) { return f.querySelector('[name="' + n + '"]'); };
     var v = function (n) { return (q(n).value || '').trim(); };
-    var tipo = function () { var c = f.querySelector('[name="tipo"]:checked'); return c ? c.value : ''; };
+    var tipo = function () { var c = f.querySelector('[name="tipo"]:checked'); return c ? c.value : (f.getAttribute('data-tipo') || ''); };
     mascara(q('telefone'));
 
     function marca(n, ok) {
@@ -53,7 +53,7 @@
       ok = marca('nome', v('nome').length >= 2) && ok;
       ok = marca('telefone', v('telefone').replace(/\D/g, '').length >= 10) && ok;
       ok = marca('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) && ok;
-      ok = marca('tipo', !!tipo()) && ok;
+      if (q('tipo')) ok = marca('tipo', !!tipo()) && ok;
       ok = marca('vidas', !!v('vidas')) && ok;
       ok = marca('cidade', v('cidade').length >= 2) && ok;
       ok = marca('idades', /\d/.test(v('idades'))) && ok;

@@ -244,3 +244,5 @@ body.passou .wa-flut{opacity:1;visibility:visible;transform:none}
 .rodape details.dobra[open]>summary{margin-bottom:8px}
 .rodape details.dobra>summary:hover h4{text-decoration:underline}
 @media (max-width:767px){.rodape details.dobra{border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:6px}.rodape details.dobra>summary{justify-content:space-between}}
+/* Celular: sem logo e nome da CGD no topo (o rodapé continua com a marca). */
+@media (max-width:767px){.topo .logo{display:none}.topo,.topo>.wrap,.topo>.in{justify-content:flex-end}}

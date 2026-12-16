@@ -245,3 +245,15 @@ body.barra-on .wa-flut{bottom:calc(84px + env(safe-area-inset-bottom))}
 .rodape details.dobra[open]>summary{margin-bottom:8px}
 .rodape details.dobra>summary:hover h4{text-decoration:underline}
 @media (max-width:767px){.rodape details.dobra{border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:6px}.rodape details.dobra>summary{justify-content:space-between}}
+/* Celular: sem logo e nome da CGD no topo (o rodapé continua com a marca). */
+@media (max-width:767px){.topo .logo{display:none}.topo,.topo>.wrap,.topo>.in{justify-content:flex-end}}
+/* Etapa 1 do formulário: Pessoa física ou Empresa (PJ) */
+.am-et-tit{font-size:17px;font-weight:700;color:var(--marinho);margin:0 0 10px}
+.am-tipos{display:grid;gap:10px}
+.am-tipo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:72px;padding:14px 18px;border:1.5px solid var(--linha);border-radius:10px;background:#fff;color:var(--marinho);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.am-tipo b{font-size:18px}
+.am-tipo span{font-size:15px;color:var(--texto2)}
+.am-tipo:hover{border-color:var(--azul);box-shadow:0 0 0 3px rgba(70,27,255,.12)}
+.am-tipo:active{transform:translateY(1px)}
+.am-escolha{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px;font-weight:600;color:var(--marinho)}
+.am-trocar{border:0;background:none;padding:4px;color:var(--azul);font:inherit;text-decoration:underline;cursor:pointer}

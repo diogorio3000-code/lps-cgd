@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cotação plano de saúde Alice | CGD Corretora</title>
-<meta name="claude:search" content="Landing page de cotação do plano de saúde Alice feita pela CGD Corretora, corretora parceira. O formulário de nome, WhatsApp, e-mail, tipo de contratação, número de vidas, faixas etárias e cidade aparece sobre uma foto arredondada logo no topo. Visual ameixa e magenta, títulos leves, cards de benefícios com foto, passos, dúvidas e rodapé com dados da corretora.">
+<meta name="claude:search" content="Landing page de cotação do plano de saúde Alice feita pela CGD Corretora, corretora parceira. O formulário de nome, WhatsApp, e-mail, número de vidas, faixas etárias e cidade aparece sobre uma foto arredondada logo no topo. Visual ameixa e magenta, títulos leves, cards de benefícios com foto, passos, dúvidas e rodapé com dados da corretora.">
 <meta name="description" content="Cotação do plano de saúde Alice para microempresárias pela CGD Corretora, corretora parceira. A partir de 1 vida, no CNPJ ou MEI, com atendimento pelo WhatsApp.">
 <link rel="preload" as="image" href="../assets/al/hero.webp" type="image/webp">
 <link rel="stylesheet" href="../assets/alice.css">
@@ -39,7 +39,7 @@
       <div class="cartao">
         <h2>Peça sua cotação</h2>
         <p class="dica">Grátis e sem compromisso.</p>
-        <form class="al-form" novalidate>
+        <form class="al-form" novalidate data-tipo="Empresa ou MEI (CNPJ)">
           <div class="campo">
             <label for="f-nome">Nome</label>
             <input id="f-nome" name="nome" autocomplete="name" required aria-describedby="f-nome-e">
@@ -54,16 +54,6 @@
             <label for="f-email">E-mail</label>
             <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" required aria-describedby="f-email-e">
             <div class="err" id="f-email-e">Digite um e-mail válido, por exemplo voce@email.com.</div>
-          </div>
-          <div class="campo">
-            <fieldset aria-describedby="f-tipo-e">
-              <legend>Para quem é o plano?</legend>
-              <div class="seg">
-                <label><input type="radio" name="tipo" value="Empresa ou MEI" checked><span>Empresa ou MEI</span></label>
-                <label><input type="radio" name="tipo" value="Pessoa física"><span>Pessoa física</span></label>
-              </div>
-            </fieldset>
-            <div class="err" id="f-tipo-e">Escolha uma das opções.</div>
           </div>
           <div class="duas">
             <div class="campo">
@@ -184,7 +174,7 @@
     <div class="acordeao rv">
       <details><summary>A cotação é feita pela Alice?</summary><p>Não. A cotação é feita pela CGD Corretora, corretora parceira da Alice, que intermedeia a contratação. O contrato é assinado diretamente com a operadora.</p></details>
       <details><summary>A cotação tem custo?</summary><p>Não. A cotação é gratuita e sem compromisso. A corretora é remunerada pela operadora apenas se você decidir contratar.</p></details>
-      <details><summary>Quem pode contratar?</summary><p>Depende das regras da operadora para cada modalidade, como empresa, MEI ou pessoa física, e da sua região. O consultor confirma o que está disponível para você.</p></details>
+      <details><summary>Quem pode contratar?</summary><p>Empresas e MEI com CNPJ ativo, a partir de 1 vida, conforme as regras da operadora e da sua região. O consultor confirma o que está disponível para você.</p></details>
       <details><summary>Vou ter carência?</summary><p>As carências seguem as regras da ANS e da operadora. Em alguns casos dá para reduzi-las, por exemplo com portabilidade de um plano anterior. O consultor avalia o seu caso.</p></details>
       <details><summary>Por que vocês pedem o número de vidas e as idades?</summary><p>O valor do plano muda conforme a quantidade de pessoas e a faixa etária de cada uma. Por isso pedimos a idade de cada pessoa no formulário.</p></details>
       <details><summary>Quais documentos preciso para contratar?</summary><p>Em geral, documento com foto, CPF e comprovante de residência de cada pessoa. Para empresa ou MEI, também os documentos do CNPJ. O consultor confirma a lista antes de você enviar.</p></details>

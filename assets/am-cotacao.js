@@ -28,6 +28,32 @@
     var v = function (n) { return q(n).value.trim(); };
     mascara(q('telefone'));
 
+    /* Etapa 1: Pessoa física ou Empresa (PJ). Os campos só aparecem depois da escolha. */
+    var tipo = '';
+    var et2 = document.createElement('div'); et2.className = 'am-et2'; et2.hidden = true;
+    while (f.firstChild) et2.appendChild(f.firstChild);
+    var et1 = document.createElement('div'); et1.className = 'am-et1';
+    et1.innerHTML = '<p class="am-et-tit" id="am-tipo-t">Para quem é o plano?</p>' +
+      '<div class="am-tipos" role="group" aria-labelledby="am-tipo-t">' +
+      '<button type="button" class="am-tipo" data-v="Pessoa física"><b>Pessoa física</b><span>Para você e sua família</span></button>' +
+      '<button type="button" class="am-tipo" data-v="Empresa (PJ)"><b>Empresa (PJ)</b><span>CNPJ ou MEI</span></button>' +
+      '</div>';
+    var volta = document.createElement('p'); volta.className = 'am-escolha';
+    volta.innerHTML = '<span></span> <button type="button" class="am-trocar">Trocar</button>';
+    et2.insertBefore(volta, et2.firstChild);
+    f.appendChild(et1); f.appendChild(et2);
+    et1.querySelectorAll('.am-tipo').forEach(function (b) {
+      b.addEventListener('click', function () {
+        tipo = b.getAttribute('data-v');
+        volta.querySelector('span').textContent = tipo;
+        et1.hidden = true; et2.hidden = false;
+        q('nome').focus();
+      });
+    });
+    volta.querySelector('.am-trocar').addEventListener('click', function () {
+      et2.hidden = true; et1.hidden = false; et1.querySelector('.am-tipo').focus();
+    });
+
     function marca(n, ok) {
       q(n).closest('.campo').classList.toggle('bad', !ok);
       q(n).setAttribute('aria-invalid', ok ? 'false' : 'true');
@@ -55,7 +81,7 @@
       }
 
       var dados = {
-        operadora: 'Amil', campanha: 'Dezembro 50% nas 2 primeiras mensalidades',
+        operadora: 'Amil', campanha: 'Dezembro 50% nas 2 primeiras mensalidades', tipo: tipo,
         nome: v('nome'), telefone: v('telefone'), vidas: v('vidas'),
         idades: v('idades'), cidade: v('cidade'), origem: location.href,
         utm: location.search, data: new Date().toISOString()
@@ -76,8 +102,10 @@
       if (!alvo) return;
       e.preventDefault();
       alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      var nome = alvo.querySelector('input');
-      setTimeout(function () { nome.focus({ preventScroll: true }); }, 450);
+      setTimeout(function () {
+        var alvoFoco = alvo.querySelector('.am-et2:not([hidden]) input') || alvo.querySelector('.am-tipo');
+        if (alvoFoco) alvoFoco.focus({ preventScroll: true });
+      }, 450);
     });
   });
 
